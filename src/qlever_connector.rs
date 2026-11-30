@@ -121,7 +121,7 @@ impl QLeverConnection {
         let mut command = format! {
             "docker run --rm -u $(id -u):$(id -g) \
             -v /etc/localtime:/etc/localtime:ro \
-            -v ~/extern/data/{name}:/index \
+            -v ~/extern/data/{name}-qlever:/index \
             -w /index \
             --name qlever.index.{name} \
             --init \
@@ -209,7 +209,7 @@ impl QLeverConnection {
             "docker run -d --restart=unless-stopped \
             -u $(id -u):$(id -g) \
             -v /etc/localtime:/etc/localtime:ro \
-            -v ~/extern/data/{name}:/index \
+            -v ~/extern/data/{name}-qlever:/index \
             -p {port}:{port} \
             -w /index \
             --name qlever.server.{name} \
@@ -323,7 +323,7 @@ impl QLeverConnection {
         });
         // Delete index files
         let name = self.qlever_file.data.get("NAME").unwrap().as_str();
-        let dir = format!("~/extern/data/{name}");
+        let dir = format!("~/extern/data/{name}-qlever");
         let _ = remove_dir_all(dir);
 
         Ok(())

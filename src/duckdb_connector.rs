@@ -81,15 +81,33 @@ impl DuckDBConnection {
     /// Installs and loads the DuckDB spatial module to work with spatial data
     fn load_spatial_module(&mut self) {
         info!("Load duckdb spatial module");
+        self.connection.execute("INSTALL osmium FROM communityM", []).unwrap();
         self.connection.execute("INSTALL spatial;", []).unwrap();
+        self.connection.execute("LOAD osmium;", []).unwrap();
         self.connection.execute("LOAD spatial;", []).unwrap();
     }
 
     /// Use ST_ReadOSM to read osm planet data to duckdb.
     fn load_osm_planet_data(&mut self) {
-        let query =
-            "CREATE TABLE osm AS SELECT * FROM ST_ReadOSM('/extern/data/planet-latest.osm.pbf');";
-        self.connection.execute(query, []).unwrap();
+        let query ="
+            BEGIN;
+            CREATE TABLE planet_osm_point AS 
+            SELECT id AS osm_id, tags, geometry AS way
+            FROM '/extern/data/planet-latest.osm.pbf'
+            WHERE kind = 'node';
+
+            CREATE TABLE planet_osm_line AS
+            SELECT id AS osm_id, tags, geometry AS way
+            FROM '/extern/data/planet-latest.osm.pbf'
+            WHERE kind = 'line';
+
+            CREATE TABLE planet_osm_polygon AS
+            SELECT id AS osm_id, tags, geometry AS way
+            FROM '/extern/data/planet-latest.osm.pbf'
+            WHERE kind = 'area';
+            COMMIT;
+        ";
+        self.connection.execute_batch(query).unwrap();
     }
 
     /// Creates all tables necessary for the dblp dataset.
