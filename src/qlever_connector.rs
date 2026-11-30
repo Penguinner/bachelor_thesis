@@ -150,7 +150,7 @@ impl QLeverConnection {
             let cmd = json["cmd"].as_str().unwrap();
             if cmd.contains("gunzip") {
                 let glob_cmd = format!(
-                    "/extern/data/{name}/{0}",
+                    "/extern/data/{name}-qlever/{0}",
                     json["for-each"].as_str().unwrap()
                 );
                 for file in glob(glob_cmd.as_str()).unwrap() {
