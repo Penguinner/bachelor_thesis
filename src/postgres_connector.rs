@@ -42,11 +42,11 @@ impl PostgresConnection {
         let handle = rt.handle();
         let id = handle.block_on(async {
             let docker = Docker::connect_with_defaults().unwrap();
-            let mut image = "postgres:latest";
+            let mut image = "postgres:19.0-trixie";
 
             // Switch image to postgis for spatial
             if dataset.is_geo() {
-                image = "postgis/postgis:18-3.6";
+                image = "postgis/postgis:19-3.7";
             }
 
             // Create Image

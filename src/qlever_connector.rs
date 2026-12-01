@@ -126,7 +126,7 @@ impl QLeverConnection {
             --name qlever.index.{name} \
             --init \
             --entrypoint bash \
-            docker.io/adfreiburg/qlever:latest \
+            docker.io/adfreiburg/qlever:0.6.0 \
             -c '"
         };
 
@@ -215,7 +215,7 @@ impl QLeverConnection {
             --name qlever.server.{name} \
             --init \
             --entrypoint bash \
-            docker.io/adfreiburg/qlever:latest -c 'qlever-server -i {name} -j 8 -p {port}"
+            docker.io/adfreiburg/qlever:0.6.0 -c 'qlever-server -i {name} -j 8 -p {port}"
         );
         if let Some(q_mem) = qlever_file.server.get("MEMORY_FOR_QUERIES") {
             command += format!(" -m {q_mem}").as_str();
