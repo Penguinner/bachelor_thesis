@@ -171,3 +171,121 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT (SUM(xsd:integer(STRENDS(?title, ""a""))) AS ?count)  WHERE {
     ?paper dblp:title ?title .
 }"
+Distinct authors per Venue	"SELECT v.name, COUNT(DISTINCT(pa.author_id)) as count
+FROM Venues as v
+JOIN Publications as p ON p.venue_id = v.id
+JOIN PublicationAuthors as pa ON pa.publication_id = p.id
+GROUP BY v.name;"	"SELECT v.name, COUNT(DISTINCT(pa.author_id)) as count
+FROM Venues as v
+JOIN Publications as p ON p.venue_id = v.id
+JOIN PublicationAuthors as pa ON pa.publication_id = p.id
+GROUP BY v.name;"	"PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?venue (COUNT(DISTINCT(?author)) as ?count) WHERE {
+  ?paper dblp:publishedIn ?venue .
+  ?paper dblp:authoredBy ?author .
+}
+GROUP BY ?venue
+ORDER BY DESC(?count)"
+Avg number of authors per paper by year	"SELECT p.year, COUNT(pa.author_id)/COUNT(DISTINCT(p.id)) AS author_per_paper
+FROM Publications AS p
+JOIN PublicationAuthors AS pa ON p.id = pa.publication_id
+GROUP BY p.year;"	"SELECT p.year, COUNT(pa.author_id)/COUNT(DISTINCT(p.id)) AS author_per_paper
+FROM Publications AS p
+JOIN PublicationAuthors AS pa ON p.id = pa.publication_id
+GROUP BY p.year;"	"PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?year (COUNT(?author)/COUNT(DISTINCT ?paper) AS ?authors_per_paper) WHERE {
+  ?paper dblp:authoredBy ?author .
+  ?paper dblp:yearOfPublication ?year .
+}
+GROUP BY ?year
+ORDER BY DESC(?year)"
+Paper count by author, year	"SELECT a.key, p.year, COUNT(DISTINCT(p.id))
+FROM Publications AS p
+JOIN PublicationAuthors AS pa ON p.id = pa.publication_id
+JOIN Authors AS a ON a.key = pa.author_id
+GROUP BY a.key, p.year;"	"SELECT a.key, p.year, COUNT(DISTINCT(p.id))
+FROM Publications AS p
+JOIN PublicationAuthors AS pa ON p.id = pa.publication_id
+JOIN Authors AS a ON a.key = pa.author_id
+GROUP BY a.key, p.year;"	"PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?author ?year (COUNT(DISTINCT ?paper) as ?count_paper)  WHERE {
+  ?paper dblp:authoredBy ?author .
+  ?paper dblp:yearOfPublication ?year .
+}
+GROUP BY ?author ?year 
+
+"
+Co-Authors with count of common papers	"SELECT a1.key  AS author_id,
+       a2.key  AS co_author_id,
+       COUNT(*)       AS count_paper
+FROM PublicationAuthors pa1
+JOIN PublicationAuthors pa2
+  ON  pa2.publication_id = pa1.publication_id
+  AND pa2.author_id     <> pa1.author_id
+JOIN Authors AS a1 ON a1.key = pa1.author_id
+JOIN Authors AS a2 ON a2.key = pa2.author_id
+GROUP BY a1.key, a2.key;"	"SELECT a1.key  AS author_id,
+       a2.key  AS co_author_id,
+       COUNT(*)       AS count_paper
+FROM PublicationAuthors pa1
+JOIN PublicationAuthors pa2
+  ON  pa2.publication_id = pa1.publication_id
+  AND pa2.author_id     <> pa1.author_id
+JOIN Authors AS a1 ON a1.key = pa1.author_id
+JOIN Authors AS a2 ON a2.key = pa2.author_id
+GROUP BY a1.key, a2.key;"	"PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?author ?co_author (COUNT(DISTINCT ?paper) as ?count_paper) WHERE {
+  ?paper dblp:authoredBy ?author .
+  ?paper dblp:authoredBy ?co_author .
+  FILTER (?author != ?co_author)
+}
+GROUP BY ?author ?co_author"
+Co-Author with the most amout of papers in common	"SELECT DISTINCT ON (a1.key)
+       a1.key  AS author_id,
+       a2.key  AS co_author_id,
+       COUNT(*)       AS count_paper
+FROM PublicationAuthors pa1
+JOIN PublicationAuthors pa2
+  ON  pa2.publication_id = pa1.publication_id
+  AND pa2.author_id     <> pa1.author_id
+JOIN Authors AS a1 ON a1.key = pa1.author_id
+JOIN Authors AS a2 ON a2.key = pa2.author_id
+GROUP BY a1.key, a2.key
+ORDER BY a1.key, COUNT(*) DESC;"	"SELECT DISTINCT ON (a1.key)
+       a1.key  AS author_id,
+       a2.key  AS co_author_id,
+       COUNT(*)       AS count_paper
+FROM PublicationAuthors pa1
+JOIN PublicationAuthors pa2
+  ON  pa2.publication_id = pa1.publication_id
+  AND pa2.author_id     <> pa1.author_id
+JOIN Authors AS a1 ON a1.key = pa1.author_id
+JOIN Authors AS a2 ON a2.key = pa2.author_id
+GROUP BY a1.key, a2.key
+ORDER BY a1.key, COUNT(*) DESC;"	"PREFIX dblp: <https://dblp.org/rdf/schema#>
+
+SELECT ?author ?co_author ?count_paper WHERE {
+  {
+    SELECT ?author ?co_author (COUNT(DISTINCT ?paper) AS ?count_paper) WHERE {
+      ?paper dblp:authoredBy ?author .
+      ?paper dblp:authoredBy ?co_author .
+      FILTER (?author != ?co_author)
+    }
+    GROUP BY ?author ?co_author
+  }
+  {
+    SELECT ?author (MAX(?c) AS ?max_paper) WHERE {
+      {
+        SELECT ?author ?co_author (COUNT(DISTINCT ?paper) AS ?c) WHERE {
+          ?paper dblp:authoredBy ?author .
+          ?paper dblp:authoredBy ?co_author .
+          FILTER (?author != ?co_author)
+        }
+        GROUP BY ?author ?co_author
+      }
+    }
+    GROUP BY ?author
+  }
+  FILTER (?count_paper = ?max_paper)
+}
+ORDER BY DESC(?count_paper) ?author"
