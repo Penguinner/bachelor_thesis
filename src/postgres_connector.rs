@@ -192,7 +192,7 @@ impl PostgresConnection {
         let osm2pgsql = Command::new("bash")
             .args([
                 "-c",
-                "osm2pgsql -c -d database -U postgres -H 172.17.0.1 -P 5432 /extern/data/planet-latest.osm.pbf",
+                "osm2pgsql -c -d database -U postgres -H 172.17.0.1 -P 5432 --latlong --proj=4326 /extern/data/planet-latest.osm.pbf",
             ])
             .output()
             .unwrap();
