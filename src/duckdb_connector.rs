@@ -105,6 +105,10 @@ impl DuckDBConnection {
             SELECT id AS osm_id, tags, geometry AS way
             FROM '/extern/data/planet-latest.osm.pbf'
             WHERE kind = 'area';
+
+            CREATE INDEX point_idx ON planet_osm_point USING RTREE(geometry)
+            CREATE INDEX line_idx ON planet_osm_line USING RTREE(geometry)
+            CREATE INDEX polygon_idx ON planet_osm_polygon USING RTREE(geometry)
             COMMIT;
         ";
         self.connection.execute_batch(query).unwrap();
