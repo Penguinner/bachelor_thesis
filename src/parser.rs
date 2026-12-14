@@ -402,13 +402,13 @@ impl Parser {
             for author in publication.authors.iter() {
                 if !self
                     .author_map
-                    .contains_key(&(author.name.clone(), author.id))
+                    .contains_key(&(author.name.clone(), author.key))
                 {
                     continue;
                 }
                 let auth_id = *self
                     .author_map
-                    .get(&(author.name.clone(), author.id))
+                    .get(&(author.name.clone(), author.key))
                     .unwrap();
                 if auth_ids_present.contains(&auth_id) {
                     // Filter out duplicate Author
@@ -419,7 +419,7 @@ impl Parser {
                         publication_id: pub_id,
                         author_id: *self
                             .author_map
-                            .get(&(author.name.clone(), author.id))
+                            .get(&(author.name.clone(), author.key))
                             .unwrap(),
                     });
                 auth_ids_present.push(auth_id);
@@ -493,7 +493,7 @@ impl Parser {
 
     /// Write person to csv file
     fn write_person(&mut self, person: Person) {
-        let person_tup = (person.name.clone(), person.id);
+        let person_tup = (person.name.clone(), person.key);
         let auth_id: usize;
         if self.author_map.contains_key(&person_tup) {
             auth_id = *self.author_map.get(&person_tup).unwrap()
@@ -504,9 +504,9 @@ impl Parser {
             self.next_author_id += 1;
 
             self.writer.write_author(AuthorStore {
-                key: auth_id,
+                id: auth_id,
                 name: person.name.clone(),
-                id: person.id,
+                key: person.key,
                 mdate: person.mdate.clone(),
             });
         }
@@ -684,7 +684,7 @@ impl fmt::Debug for Publication {
 #[derive(Serialize, Deserialize, PartialEq)]
 pub struct Person {
     name: String,
-    id: usize,
+    key: usize,
     alias: Vec<(String, usize)>,
     mdate: String,
     affiliations: Vec<(String, String)>,
@@ -696,7 +696,7 @@ impl Person {
     fn new() -> Person {
         Person {
             name: String::new(),
-            id: 0,
+            key: 0,
             alias: Vec::new(),
             mdate: String::new(),
             affiliations: Vec::new(),
@@ -706,7 +706,7 @@ impl Person {
 
     /// Add Name to Person
     fn add_name(&mut self, name: &str) {
-        (self.name, self.id) = read_person_name(name);
+        (self.name, self.key) = read_person_name(name);
     }
 
     /// Check if has at least [`Person::name`]
@@ -722,7 +722,7 @@ impl fmt::Debug for Person {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("Person")
             .field("name", &self.name)
-            .field("id", &self.id)
+            .field("key", &self.key)
             .field("alias", &self.alias)
             .field("mdate", &self.mdate)
             .field("affiliations", &self.affiliations)
@@ -1004,8 +1004,8 @@ struct EditorStore {
 
 #[derive(Serialize)]
 struct AuthorStore {
-    key: usize,
     id: usize,
+    key: usize,
     name: String,
     mdate: String,
 }

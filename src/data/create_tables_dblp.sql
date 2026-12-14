@@ -22,8 +22,8 @@ CREATE TABLE IF NOT EXISTS Editors(
 );
 
 CREATE TABLE IF NOT EXISTS Authors(
-    key INTEGER PRIMARY KEY,
-    id INTEGER NOT NULL,
+    id INTEGER PRIMARY KEY,
+    key INTEGER NOT NULL,
     name VARCHAR(255) NOT NUll,
     mdate DATE,
     UNIQUE(name, id)
@@ -78,14 +78,14 @@ CREATE TABLE PublicationAuthors(
     author_id INT,
     PRIMARY KEY (publication_id, author_id),
     FOREIGN KEY (publication_id) REFERENCES Publications(id),
-    FOREIGN KEY (author_id) REFERENCES Authors(key)
+    FOREIGN KEY (author_id) REFERENCES Authors(id)
 );
 
 CREATE TABLE IF NOT EXISTS AuthorWebsites(
     id INTEGER PRIMARY KEY,
     author_id INT,
     url TEXT,
-    FOREIGN KEY(author_id) REFERENCES Authors(key)
+    FOREIGN KEY(author_id) REFERENCES Authors(id)
 );
 
 CREATE TABLE IF NOT EXISTS Affiliations(
@@ -93,7 +93,7 @@ CREATE TABLE IF NOT EXISTS Affiliations(
     author_id INT,
     affiliation TEXT,
     type VARCHAR(255),
-    FOREIGN KEY(author_id) REFERENCES Authors(key)                                   
+    FOREIGN KEY(author_id) REFERENCES Authors(id)                                   
 );
 
 CREATE TABLE IF NOT EXISTS Alias(
@@ -101,5 +101,5 @@ CREATE TABLE IF NOT EXISTS Alias(
     author_id INT,
     alias VARCHAR(255),
     alias_id INT,
-    FOREIGN KEY (author_id) REFERENCES Authors(key)
+    FOREIGN KEY (author_id) REFERENCES Authors(id)
 );
