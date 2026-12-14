@@ -81,7 +81,7 @@ impl DuckDBConnection {
     /// Installs and loads the DuckDB spatial module to work with spatial data
     fn load_spatial_module(&mut self) {
         info!("Load duckdb spatial module");
-        self.connection.execute("INSTALL osmium FROM communityM", []).unwrap();
+        self.connection.execute("INSTALL osmium FROM community", []).unwrap();
         self.connection.execute("INSTALL spatial;", []).unwrap();
         self.connection.execute("LOAD osmium;", []).unwrap();
         self.connection.execute("LOAD spatial;", []).unwrap();
@@ -92,23 +92,25 @@ impl DuckDBConnection {
         let query ="
             BEGIN;
             CREATE TABLE planet_osm_point AS 
-            SELECT id AS osm_id, tags, geometry AS way
+            SELECT id AS osm_id, tags, geometry
             FROM '/extern/data/planet-latest.osm.pbf'
             WHERE kind = 'node';
 
             CREATE TABLE planet_osm_line AS
-            SELECT id AS osm_id, tags, geometry AS way
+            SELECT id AS osm_id, tags, geometry
             FROM '/extern/data/planet-latest.osm.pbf'
             WHERE kind = 'line';
 
             CREATE TABLE planet_osm_polygon AS
-            SELECT id AS osm_id, tags, geometry AS way
+            SELECT id AS osm_id, tags, geometry
             FROM '/extern/data/planet-latest.osm.pbf'
             WHERE kind = 'area';
 
-            CREATE INDEX point_idx ON planet_osm_point USING RTREE(geometry)
-            CREATE INDEX line_idx ON planet_osm_line USING RTREE(geometry)
-            CREATE INDEX polygon_idx ON planet_osm_polygon USING RTREE(geometry)
+            CREATE INDEX point_idx ON planet_osm_point USING RTREE(geometry);
+            CREATE INDEX line_idx ON planet_osm_line USING RTREE(geometry);
+            CREATE INDEX polygon_idx ON planet_osm_polygon USING RTREE(geometry);
+
+            SET geometry_always_xy = true;
             COMMIT;
         ";
         self.connection.execute_batch(query).unwrap();
