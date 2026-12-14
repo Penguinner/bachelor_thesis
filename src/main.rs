@@ -294,7 +294,7 @@ fn save_results(
 }
 
 /// Struct storing info about the Performance Test
-#[derive(PartialEq, Eq)]
+#[derive(PartialEq, Eq, Debug)]
 pub struct Test {
     db: Database,
     dataset: Dataset,
@@ -327,7 +327,7 @@ impl PartialOrd for Test {
 }
 
 /// Defines a dataset via the [`name`](Dataset::name) and [`get_query_file`](Dataset::get_query_file) function.
-#[derive(Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Dataset {
     Dblp,
     OsmPlanet,
@@ -371,7 +371,7 @@ impl Dataset {
                 let mut parser = Parser::new("/extern/data/dblp.xml");
                 parser.run();
                 info!("Finished Parsing DBLP data");
-                self.clear_depedencies();
+                let _ = remove_file("/extern/data/dblp.xml");
             }
             // Download osm-planet data
             Dataset::OsmPlanet if !exists("/extern/data/planet-latest.osm.pbf").unwrap() => {
@@ -389,10 +389,27 @@ impl Dataset {
         }
     }
 
+    /// Removes all dependency files
     pub fn clear_depedencies(&self) {
         match self {
             Dataset::Dblp => {
-                let _ = remove_file("/extern/data/dblp.xml");
+                let file_list: Vec<&str> = vec![
+                    VENUE_FILE,
+                    PUBLISHER_FILE,
+                    EDITOR_FILE,
+                    AUTHOR_FILE,
+                    PUBLICATION_FILE,
+                    RESOURCES_FILE,
+                    PUBLICATION_EDITOR_FILE,
+                    REFERENCE_FILE,
+                    PUBLICATION_AUTHORS_FILE,
+                    AUTHOR_WEBSITES_FILE,
+                    AFFILIATIONS_FILE,
+                    ALIAS_FILE
+                ];
+                for file in file_list {
+                    let _ = remove_file(file);
+                }
             }
             Dataset::OsmPlanet => {
                 let _ = remove_file("/extern/data/planet-latest.osm.pbf");
@@ -420,7 +437,7 @@ impl PartialOrd for Dataset {
 
 /// Defines Database via [`name`](Database::name) function.
 /// Creates a corresponding [`Connection`] with [`to_connection`](Database::to_connection).
-#[derive(Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Database {
     QLever,
     #[cfg(feature = "duckdb")]
@@ -827,7 +844,7 @@ async fn download_attempt(
 
 #[cfg(test)]
 mod tests {
-    use std::fs::File;
+    use std::{assert_ne, fs::File};
     use std::io::Read;
     use tempfile::TempDir;
 
@@ -998,5 +1015,20 @@ mod tests {
             "4\t200\t60.25\t118.00\t161.75\t112.65\t79.64\t100\t1\n"
         );
         assert_eq!(string, result_string);
+    }
+
+    #[test]
+    fn test_test_ordering() {
+        let dbs = vec![Database::QLever, Database::DuckDB, Database::Postgres];
+        let datasets = vec![Dataset::Dblp, Dataset::OsmPlanet];
+        let tests: Vec<Test> = iproduct!(dbs, datasets)
+            .map(|(db, dataset)| Test { db, dataset })
+            .sorted()
+            .rev()
+            .collect();
+
+        assert_eq!(Some(&Test { db: Database::QLever, dataset: Dataset::OsmPlanet}), tests.last());
+        assert_eq!(Dataset::Dblp, tests.first().unwrap().dataset);
+        assert_ne!(Database::QLever, tests.first().unwrap().db);
     }
 }
