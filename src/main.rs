@@ -1,3 +1,4 @@
+use crate::Database::QLever;
 #[cfg(feature = "duckdb")]
 use crate::duckdb_connector::DuckDBConnection;
 use crate::parser::Parser;
@@ -86,6 +87,8 @@ fn main() {
     // Create cross join between datasets and databases
     let tests: Vec<Test> = iproduct!(dbs, datasets)
         .map(|(db, dataset)| Test { db, dataset })
+        .sorted()
+        .rev()
         .collect();
 
     info!(
@@ -221,7 +224,10 @@ fn run_tests(mut tests: Vec<Test>, iter: usize, raw: bool, aggregate: bool, hotr
         // Save Results
         save_results(&name, raw, aggregate, results, hot_results);
         // Clean Up
-        if tests.iter().all(|t| t.dataset != test.dataset) {
+        if !tests
+            .iter()
+            .any(|t| t.dataset == test.dataset && t.db != QLever)
+        {
             test.dataset.clear_depedencies();
         }
         conn.close().unwrap_or_else(|e| {
@@ -288,6 +294,7 @@ fn save_results(
 }
 
 /// Struct storing info about the Performance Test
+#[derive(PartialEq, Eq)]
 pub struct Test {
     db: Database,
     dataset: Dataset,
@@ -301,8 +308,26 @@ impl Test {
     }
 }
 
+impl Ord for Test {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        match (self.db.cmp(&other.db), self.dataset.cmp(&other.dataset)) {
+            (std::cmp::Ordering::Less, _) => std::cmp::Ordering::Less,
+            (std::cmp::Ordering::Equal, std::cmp::Ordering::Less) => std::cmp::Ordering::Less,
+            (std::cmp::Ordering::Equal, std::cmp::Ordering::Equal) => std::cmp::Ordering::Equal,
+            (std::cmp::Ordering::Equal, std::cmp::Ordering::Greater) => std::cmp::Ordering::Greater,
+            (std::cmp::Ordering::Greater, _) => std::cmp::Ordering::Greater,
+        }
+    }
+}
+
+impl PartialOrd for Test {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
 /// Defines a dataset via the [`name`](Dataset::name) and [`get_query_file`](Dataset::get_query_file) function.
-#[derive(Clone, PartialEq)]
+#[derive(Clone, PartialEq, Eq)]
 pub enum Dataset {
     Dblp,
     OsmPlanet,
@@ -335,7 +360,7 @@ impl Dataset {
     pub fn get_sql_dependencies(&self) {
         match self {
             // Download and Parse dblp data for sql use
-            Dataset::Dblp if !exists("/extern/data/dblp.xml").unwrap() => {
+            Dataset::Dblp if !exists(format!("/extern/data/{PUBLICATION_FILE}")).unwrap() => {
                 let rt = Runtime::new().unwrap();
                 let handle = rt.handle();
 
@@ -346,6 +371,7 @@ impl Dataset {
                 let mut parser = Parser::new("/extern/data/dblp.xml");
                 parser.run();
                 info!("Finished Parsing DBLP data");
+                self.clear_depedencies();
             }
             // Download osm-planet data
             Dataset::OsmPlanet if !exists("/extern/data/planet-latest.osm.pbf").unwrap() => {
@@ -375,9 +401,26 @@ impl Dataset {
     }
 }
 
+impl Ord for Dataset {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        match (self, other) {
+            (Dataset::Dblp, Dataset::Dblp) => std::cmp::Ordering::Equal,
+            (Dataset::Dblp, Dataset::OsmPlanet) => std::cmp::Ordering::Greater,
+            (Dataset::OsmPlanet, Dataset::Dblp) => std::cmp::Ordering::Less,
+            (Dataset::OsmPlanet, Dataset::OsmPlanet) => std::cmp::Ordering::Equal,
+        }
+    }
+}
+
+impl PartialOrd for Dataset {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
 /// Defines Database via [`name`](Database::name) function.
 /// Creates a corresponding [`Connection`] with [`to_connection`](Database::to_connection).
-#[derive(Clone)]
+#[derive(Clone, PartialEq, Eq)]
 pub enum Database {
     QLever,
     #[cfg(feature = "duckdb")]
@@ -407,6 +450,28 @@ impl Database {
                 dataset,
             )?))),
         }
+    }
+}
+
+impl Ord for Database {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        match (self, other) {
+            (QLever, QLever) => std::cmp::Ordering::Equal,
+            (QLever, Database::DuckDB) => std::cmp::Ordering::Less,
+            (QLever, Database::Postgres) => std::cmp::Ordering::Less,
+            (Database::DuckDB, QLever) => std::cmp::Ordering::Greater,
+            (Database::DuckDB, Database::DuckDB) => std::cmp::Ordering::Equal,
+            (Database::DuckDB, Database::Postgres) => std::cmp::Ordering::Equal,
+            (Database::Postgres, QLever) => std::cmp::Ordering::Greater,
+            (Database::Postgres, Database::DuckDB) => std::cmp::Ordering::Equal,
+            (Database::Postgres, Database::Postgres) => std::cmp::Ordering::Equal,
+        }
+    }
+}
+
+impl PartialOrd for Database {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
     }
 }
 

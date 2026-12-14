@@ -6,7 +6,8 @@ use crate::{
 use bollard::Docker;
 use bollard::models::{ContainerCreateBody, HostConfig, PortBinding};
 use bollard::query_parameters::{
-    CreateContainerOptionsBuilder, LogsOptionsBuilder, PruneBuildOptions, PruneImagesOptions, RestartContainerOptions,
+    CreateContainerOptionsBuilder, LogsOptionsBuilder, PruneBuildOptions, PruneImagesOptions,
+    RestartContainerOptions,
 };
 use futures::{StreamExt, TryStreamExt};
 use log::{debug, info};
@@ -119,11 +120,12 @@ impl PostgresConnection {
             rt.spawn(async move {
                 let docker = Docker::connect_with_defaults().unwrap();
                 let options = Some(
-                    LogsOptionsBuilder::new().stdout(true)
+                    LogsOptionsBuilder::new()
+                        .stdout(true)
                         .follow(true)
                         .tail("0")
                         .stderr(true)
-                        .build()
+                        .build(),
                 );
 
                 let mut stream = docker.logs(&container, options);
@@ -134,9 +136,11 @@ impl PostgresConnection {
                             buf.push_str(&out.to_string());
                             while let Some(nl) = buf.find('\n') {
                                 let line: String = buf.drain(..=nl).collect();
-                                if tx.send(line).await.is_err() { return; }
+                                if tx.send(line).await.is_err() {
+                                    return;
+                                }
                             }
-                        },
+                        }
                         Err(e) => {
                             debug!("log stream error: {e}");
                             eprintln!("log stream error: {e}")
@@ -145,7 +149,6 @@ impl PostgresConnection {
                 }
             });
         }
-
 
         // Connect to Postgres DB
         let client = create_client();
@@ -261,11 +264,12 @@ impl PostgresConnection {
         self.rt.spawn(async move {
             let docker = Docker::connect_with_defaults().unwrap();
             let options = Some(
-                LogsOptionsBuilder::new().stdout(true)
+                LogsOptionsBuilder::new()
+                    .stdout(true)
                     .follow(true)
                     .tail("0")
                     .stderr(true)
-                    .build()
+                    .build(),
             );
 
             let mut stream = docker.logs(&container, options);
@@ -276,9 +280,11 @@ impl PostgresConnection {
                         buf.push_str(&out.to_string());
                         while let Some(nl) = buf.find('\n') {
                             let line: String = buf.drain(..=nl).collect();
-                            if tx.send(line).await.is_err() { return; }
+                            if tx.send(line).await.is_err() {
+                                return;
+                            }
                         }
-                    },
+                    }
                     Err(e) => {
                         debug!("log stream error: {e}");
                         eprintln!("log stream error: {e}")
@@ -298,12 +304,12 @@ impl PostgresConnection {
         loop {
             let now = Instant::now();
             if now >= deadline {
-                return Err("timed out waiting for query timing".into())
+                return Err("timed out waiting for query timing".into());
             }
             let wait = QUIET.min(deadline - now);
-            let res = self.rt.block_on(async {
-                tokio::time::timeout(wait, self.log_rx.recv()).await
-            });
+            let res = self
+                .rt
+                .block_on(async { tokio::time::timeout(wait, self.log_rx.recv()).await });
             match res {
                 Ok(Some(line)) => {
                     if let Some((phase, stmt_id, ms)) = parse_duration_ms(&line) {
@@ -316,7 +322,7 @@ impl PostgresConnection {
                             TimingPhase::Execute => {
                                 duration.execute = ms;
 
-                                return Ok(duration.total())
+                                return Ok(duration.total());
                             }
                         }
                     }
@@ -344,7 +350,7 @@ impl PostgresConnection {
                 let duration = self.read_latest_duration()?;
                 let columns = stmt.columns().len();
                 let rows = data.len();
-                
+
                 info!(
                     "Query: {0}\nDuration: {1}\nResult Size: Columns {2} Rows {3}\n",
                     query, duration, columns, rows
@@ -410,28 +416,26 @@ pub fn create_client() -> Client {
         host
     );
     // Attempt to connect to Postgres DB
-    const DEADLINE : Duration = Duration::from_secs(60);
+    const DEADLINE: Duration = Duration::from_secs(60);
     let deadline = Instant::now() + DEADLINE;
     let mut attempt: u32 = 0;
     loop {
         attempt += 1;
         match Client::connect(&conn_str, NoTls) {
-            Ok(mut cli) => {
-                match cli.simple_query("SELECT 1") {
-                    Ok(_) => {
-                        info!("postgres ready after {attempt} attemps(s)");
-                        return cli
-                    },
-                    Err(e) if is_starting_up(&e) => {
-                        info!("postgres still starting up (attempt {attempt})");
-                    },
-                    Err(e) => {
-                        panic!("postgres query failed: {e}");
-                    }
+            Ok(mut cli) => match cli.simple_query("SELECT 1") {
+                Ok(_) => {
+                    info!("postgres ready after {attempt} attemps(s)");
+                    return cli;
+                }
+                Err(e) if is_starting_up(&e) => {
+                    info!("postgres still starting up (attempt {attempt})");
+                }
+                Err(e) => {
+                    panic!("postgres query failed: {e}");
                 }
             },
-            Err(e) => { 
-                debug!("{}",e)
+            Err(e) => {
+                debug!("{}", e)
             }
         }
 
@@ -444,7 +448,7 @@ pub fn create_client() -> Client {
 
 fn is_starting_up(err: &postgres::Error) -> bool {
     // 57P03 = cannot_connect_now: "the database system is starting up"
-    if let Some(code) = err.code().map(|c| c.code()){
+    if let Some(code) = err.code().map(|c| c.code()) {
         code == "57P03"
     } else {
         false
@@ -453,7 +457,9 @@ fn is_starting_up(err: &postgres::Error) -> bool {
 
 fn parse_duration_ms(line: &str) -> Option<(TimingPhase, String, f64)> {
     static RE: OnceLock<Regex> = OnceLock::new();
-    let re = RE.get_or_init(|| Regex::new(r"duration:\s+(\d+(?:\.\d+)?)\s+ms\s+(parse|bind|execute)\s+(s\d+)").unwrap());
+    let re = RE.get_or_init(|| {
+        Regex::new(r"duration:\s+(\d+(?:\.\d+)?)\s+ms\s+(parse|bind|execute)\s+(s\d+)").unwrap()
+    });
     let caps = re.captures(line)?;
     let ms: f64 = caps.get(1)?.as_str().parse().ok()?;
     let phase = match caps.get(2)?.as_str() {
@@ -481,9 +487,13 @@ pub struct QueryTiming {
 }
 
 impl QueryTiming {
-
     pub fn new_empty() -> QueryTiming {
-        QueryTiming { stmt_id: String::new(), parse: 0.0, bind: 0.0, execute: 0.0 }
+        QueryTiming {
+            stmt_id: String::new(),
+            parse: 0.0,
+            bind: 0.0,
+            execute: 0.0,
+        }
     }
 
     pub fn check_same_statement(&mut self, stmt_id: &String) -> bool {

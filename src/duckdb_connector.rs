@@ -4,7 +4,7 @@ use crate::{
     REFERENCE_FILE, RESOURCES_FILE, VENUE_FILE,
 };
 use duckdb::Connection;
-use log::{info};
+use log::info;
 use std::error::Error;
 use std::fs;
 use std::fs::File;
@@ -81,7 +81,9 @@ impl DuckDBConnection {
     /// Installs and loads the DuckDB spatial module to work with spatial data
     fn load_spatial_module(&mut self) {
         info!("Load duckdb spatial module");
-        self.connection.execute("INSTALL osmium FROM community", []).unwrap();
+        self.connection
+            .execute("INSTALL osmium FROM community", [])
+            .unwrap();
         self.connection.execute("INSTALL spatial;", []).unwrap();
         self.connection.execute("LOAD osmium;", []).unwrap();
         self.connection.execute("LOAD spatial;", []).unwrap();
@@ -89,7 +91,7 @@ impl DuckDBConnection {
 
     /// Use ST_ReadOSM to read osm planet data to duckdb.
     fn load_osm_planet_data(&mut self) {
-        let query ="
+        let query = "
             BEGIN;
             CREATE TABLE planet_osm_point AS 
             SELECT id AS osm_id, tags, geometry
