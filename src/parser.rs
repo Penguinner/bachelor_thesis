@@ -536,7 +536,7 @@ impl Parser {
                 id: self.next_alias_id,
                 author_id: auth_id,
                 alias: alias.0.clone(),
-                alias_id: alias.1,
+                alias_key: alias.1,
             });
             self.next_alias_id += 1;
         }
@@ -1079,7 +1079,7 @@ struct AliasStore {
     id: usize,
     author_id: usize,
     alias: String,
-    alias_id: usize,
+    alias_key: usize,
 }
 
 /// Read the persons name and generate the id for him if needed.

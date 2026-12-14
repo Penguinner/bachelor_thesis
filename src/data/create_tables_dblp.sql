@@ -100,6 +100,6 @@ CREATE TABLE IF NOT EXISTS Alias(
     id INTEGER PRIMARY KEY,
     author_id INT,
     alias VARCHAR(255),
-    alias_id INT,
+    alias_key INT,
     FOREIGN KEY (author_id) REFERENCES Authors(id)
 );
