@@ -31,6 +31,7 @@ impl QLeverConnection {
         // Read Config for dataset
         let mut qlever_file = QLeverConnection::setup_config(dataset);
         info!("Finished Setup Config");
+        qlever_file.set_benchmark_settings();
         qlever_file.replace_internal_variables();
         // Create directory for dataset
         fs::create_dir(
@@ -74,10 +75,10 @@ impl QLeverConnection {
         // Fetch File
         let target = match dataset {
             Dataset::Dblp => {
-                "https://raw.githubusercontent.com/ad-freiburg/qlever-control/refs/heads/main/src/qlever/Qleverfiles/Qleverfile.dblp"
+                "https://raw.githubusercontent.com/qlever-dev/qlever-control/9909b376358b7a60ed8dd9390eb22934cba5adb9/src/qlever/Qleverfiles/Qleverfile.dblp"
             }
             Dataset::OsmPlanet => {
-                "https://raw.githubusercontent.com/qlever-dev/qlever-control/refs/heads/main/src/qlever/Qleverfiles/Qleverfile.osm-planet"
+                "https://raw.githubusercontent.com/qlever-dev/qlever-control/9909b376358b7a60ed8dd9390eb22934cba5adb9/src/qlever/Qleverfiles/Qleverfile.osm-planet"
             }
         };
         let response = reqwest::blocking::get(target).unwrap();
@@ -504,6 +505,12 @@ impl QleverFile {
                 (orig_key.to_string(), changed)
             })
             .collect();
+    }
+
+    pub fn set_benchmark_settings(&mut self) {
+        self.index.insert("STXXL_MEMORY".to_string(), "96G".to_string());
+        self.server.insert("MEMORY_FOR_QUERIES".to_string(), "96G".to_string());
+        self.server.insert("TIMEOUT".to_string(), "600s".to_string());
     }
 }
 

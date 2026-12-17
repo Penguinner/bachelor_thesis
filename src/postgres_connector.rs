@@ -5,6 +5,7 @@ use crate::{
 };
 use bollard::Docker;
 use bollard::models::{ContainerCreateBody, HostConfig, PortBinding};
+use bollard::plugin::{Mount, MountType};
 use bollard::query_parameters::{
     CreateContainerOptionsBuilder, LogsOptionsBuilder, PruneBuildOptions, PruneImagesOptions,
     RestartContainerOptions,
@@ -15,7 +16,7 @@ use postgres::{Client, NoTls};
 use regex::Regex;
 use std::collections::HashMap;
 use std::error::Error;
-use std::fs::File;
+use std::fs::{File, create_dir_all, remove_dir};
 use std::io::{BufRead, BufReader, Read, Write};
 use std::process::Command;
 use std::sync::OnceLock;
@@ -27,6 +28,7 @@ use tokio::sync::mpsc;
 
 /// Connection for PostgreSQL Database
 pub struct PostgresConnection {
+    dataset: Dataset,
     client: Client,
     docker_id: String,
     log_rx: mpsc::Receiver<String>,
@@ -35,6 +37,7 @@ pub struct PostgresConnection {
 
 impl PostgresConnection {
     pub fn new(dataset: &Dataset) -> Result<Self, Box<dyn Error>> {
+        let _ = create_dir_all(format!("/extern/data/{}-postgresql", dataset.name()))?;
         // Get dependencies
         dataset.get_sql_dependencies();
         // Startup Docker container
@@ -81,13 +84,25 @@ impl PostgresConnection {
                     "POSTGRES_PASSWORD=password".to_string(),
                     "POSTGRES_USER=postgres".to_string(),
                     "POSTGRES_DB=database".to_string(),
+                    "PGDATA=/var/lib/postgresql".to_string(),
                 ]),
                 cmd: Some(vec![
                     "-c".to_string(),
                     "log_min_duration_statement=0".to_string(),
+                    "-c".to_string(),
+                    "statement_timeout=600s".to_string(),
                 ]),
                 host_config: Some(HostConfig {
                     port_bindings: Some(port_bindings),
+                    memory: Some(103079215104), // 96 GB in bytes
+                    mounts: Some(vec![
+                        Mount {
+                            target: Some("/var/lib/postgresql".to_string()),
+                            source: Some(format!("/extern/data/{}-postgresql", dataset.name())),
+                            typ: Some(MountType::BIND),
+                            ..Default::default()
+                        }
+                    ]),
                     ..Default::default()
                 }),
                 exposed_ports: Some(vec![String::from("5432/tcp")]),
@@ -153,6 +168,7 @@ impl PostgresConnection {
         // Connect to Postgres DB
         let client = create_client();
         let mut conn = PostgresConnection {
+            dataset: dataset.clone(),
             client,
             docker_id: id,
             rt,
@@ -393,7 +409,8 @@ impl PostgresConnection {
                 .await
                 .unwrap();
         });
-
+        // Remove mounted files from host
+        let _ = remove_dir(format!("/extern/data/{}-postgresql", self.dataset.name()))?;
         Ok(())
     }
 }

@@ -3,7 +3,7 @@ use crate::{
     PUBLICATION_AUTHORS_FILE, PUBLICATION_EDITOR_FILE, PUBLICATION_FILE, PUBLISHER_FILE,
     REFERENCE_FILE, RESOURCES_FILE, VENUE_FILE,
 };
-use duckdb::Connection;
+use duckdb::{Config, Connection};
 use log::info;
 use std::error::Error;
 use std::fs;
@@ -24,8 +24,13 @@ impl DuckDBConnection {
         info!("Creating DuckDB connection");
         dataset.get_sql_dependencies();
         // Create DuckDB database at db.duckdb
+        let mut config = Config::default();
+        config = config.max_memory("96GB").unwrap();
         let mut conn = DuckDBConnection {
-            connection: Connection::open("db.duckdb").unwrap(),
+            connection: Connection::open_with_flags(
+                "db.duckdb",
+                config
+        ).unwrap(),
         };
         // Additional initialization depending on dataset
         match dataset {
@@ -173,6 +178,11 @@ impl DuckDBConnection {
             Ok(_) => {
                 // Get timing info from profiling
                 let duration = self.read_duration_from_profiling().unwrap();
+                // Count duration longer as 10 mins as a failure since duckdb doesn't implement timeout
+                if duration >= 600000 {
+                    info!("Query: {0}\n Exceeded timeout of 10min with {duration}ms", query);
+                    return Err("Query took longer than 10 min".into());
+                }
                 let rows = stmt.row_count();
                 let columns = stmt.column_count();
                 info!(
