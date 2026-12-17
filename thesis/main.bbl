@@ -1,8 +1,33 @@
 \begin{thebibliography}{1}
 
+\bibitem{DblpDumpRDF}
+Dblp rdf-dump.
+\newblock URL: \url{https://dblp.org/rdf/dblp.ttl.gz}.
+
+\bibitem{DblpDumpXML}
+Dblp xml-dump.
+\newblock URL: \url{https://dblp.org/xml/dblp.xml.gz}.
+
+\bibitem{PeterBoncz2005}
+Peter Boncz, Marcin Zukowski, and Niels Nes.
+\newblock Monetdb/x100: Hyper-pipelining query execution.
+\newblock In {\em Cidr}, volume~5, pages 225--237, 2005.
+
 \bibitem{latex-template}
 Leander Bürkin.
 \newblock {\em LaTeX-Template}.
 \newblock Fachschaft TF Freiburg, 2025.
+
+\bibitem{MarkRaasveldt2019}
+Mark Raasveldt and Hannes Mühleisen.
+\newblock Duckdb: an embeddable analytical database.
+\newblock In {\em Proceedings of the 2019 International Conference on Management of Data}, SIGMOD/PODS ’19, page 1981–1984. ACM, June 2019.
+\newblock URL: \url{http://dx.doi.org/10.1145/3299869.3320212}, \href {https://doi.org/10.1145/3299869.3320212} {\path{doi:10.1145/3299869.3320212}}.
+
+\bibitem{SuprioRay2011}
+Suprio Ray, Bogdan Simion, and Angela Demke~Brown.
+\newblock Jackpine: A benchmark to evaluate spatial database performance.
+\newblock In {\em 2011 IEEE 27th International Conference on Data Engineering}, page 1139–1150. IEEE, Apr 2011.
+\newblock URL: \url{http://dx.doi.org/10.1109/ICDE.2011.5767929}, \href {https://doi.org/10.1109/icde.2011.5767929} {\path{doi:10.1109/icde.2011.5767929}}.
 
 \end{thebibliography}

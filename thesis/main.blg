@@ -7,7 +7,6 @@ A level-1 auxiliary file: sections/declaration_english.aux
 A level-1 auxiliary file: sections/acknowledgements.aux
 A level-1 auxiliary file: sections/quote.aux
 A level-1 auxiliary file: sections/abstract.aux
-A level-1 auxiliary file: sections/zusammenfassung.aux
 A level-1 auxiliary file: sections/table_of_contents.aux
 A level-1 auxiliary file: sections/motivation.aux
 A level-1 auxiliary file: sections/related_work.aux
@@ -22,48 +21,60 @@ A level-1 auxiliary file: sections/tables.aux
 A level-1 auxiliary file: sections/algorithms.aux
 A level-1 auxiliary file: sections/glossary.aux
 A level-1 auxiliary file: sections/references.aux
-The style file: plain.bst
+The style file: plainurl.bst
 A level-1 auxiliary file: sections/appendix.aux
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
 Database file #1: references/motivation.bib
 Database file #2: references/fundamentals.bib
-You've used 1 entry,
-            2118 wiz_defined-function locations,
-            525 strings with 4604 characters,
-and the built_in function-call counts, 235 in all, are:
-= -- 19
-> -- 7
-< -- 0
-+ -- 3
-- -- 2
-* -- 10
-:= -- 47
-add.period$ -- 3
-call.type$ -- 1
-change.case$ -- 3
+Warning--entry type for "DblpDumpXML" isn't style-file defined
+--line 13 of file references/fundamentals.bib
+Warning--entry type for "DblpDumpRDF" isn't style-file defined
+--line 18 of file references/fundamentals.bib
+Warning--to sort, need author or key in DblpDumpRDF
+Warning--to sort, need author or key in DblpDumpXML
+You've used 6 entries,
+            2943 wiz_defined-function locations,
+            698 strings with 6506 characters,
+and the built_in function-call counts, 2985 in all, are:
+= -- 330
+> -- 64
+< -- 4
++ -- 24
+- -- 18
+* -- 124
+:= -- 364
+add.period$ -- 20
+call.type$ -- 6
+change.case$ -- 26
 chr.to.int$ -- 0
-cite$ -- 1
-duplicate$ -- 12
-empty$ -- 23
-format.name$ -- 2
-if$ -- 47
+cite$ -- 8
+duplicate$ -- 131
+empty$ -- 305
+format.name$ -- 18
+if$ -- 833
 int.to.chr$ -- 0
-int.to.str$ -- 1
-missing$ -- 2
-newline$ -- 8
-num.names$ -- 2
-pop$ -- 8
+int.to.str$ -- 6
+missing$ -- 5
+newline$ -- 33
+num.names$ -- 8
+pop$ -- 79
 preamble$ -- 1
-purify$ -- 3
+purify$ -- 21
 quote$ -- 0
-skip$ -- 6
+skip$ -- 257
 stack$ -- 0
-substring$ -- 5
-swap$ -- 1
-text.length$ -- 0
+substring$ -- 110
+swap$ -- 69
+text.length$ -- 8
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 2
-warning$ -- 0
-while$ -- 2
-width$ -- 2
-write$ -- 12
+type$ -- 22
+warning$ -- 2
+while$ -- 13
+width$ -- 7
+write$ -- 69
+(There were 4 warnings)

@@ -2,5 +2,5 @@
 \begin{theglossary}\glossaryheader
 \glsgroupheading{L}\relax \glsresetentrylist %
 \glossentry{label-three}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{10\delimR 12}}}%
+		\setentrycounter[]{page}\glsnumberformat{13\delimR 15}}}%
 \end{theglossary}\glossarypostamble

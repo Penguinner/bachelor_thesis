@@ -2,19 +2,40 @@
 \contentsline {section}{\numberline {1}Introduction}{1}{section.1}%
 \contentsline {section}{\numberline {2}Related Work}{2}{section.2}%
 \contentsline {section}{\numberline {3}Background}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Relational Database}{3}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Graph Database}{3}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}RDF-Triplestore}{3}{subsubsection.3.2.1}%
+\contentsline {paragraph}{SPARQL}{3}{section*.10}%
 \contentsline {section}{\numberline {4}Methodology}{4}{section.4}%
-\contentsline {section}{\numberline {5}Results}{5}{section.5}%
-\contentsline {section}{\numberline {6}Discussion}{6}{section.6}%
-\contentsline {section}{\numberline {7}Conclusion}{7}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Tables and References}{8}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Auto-complete in VSCode}{8}{subsection.7.2}%
-\contentsline {subsection}{\numberline {7.3}'', Quotations and Code}{9}{subsection.7.3}%
-\contentsline {subsection}{\numberline {7.4}Clipboard Manager, Git and more}{10}{subsection.7.4}%
-\contentsline {subsection}{\numberline {7.5}Glossary}{10}{subsection.7.5}%
-\contentsline {section}{Symbols}{I}{section*.26}%
-\contentsline {section}{List of Figures}{II}{section*.28}%
-\contentsline {section}{List of Tables}{III}{section*.29}%
-\contentsline {section}{List of Algorithms}{IV}{section*.29}%
-\contentsline {section}{Glossary}{V}{section*.31}%
-\contentsline {section}{References}{VI}{section*.33}%
-\contentsline {section}{Appendix}{VII}{section*.33}%
+\contentsline {subsection}{\numberline {4.1}Databases}{4}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}QLever}{4}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}PostgreSQL}{4}{subsubsection.4.1.2}%
+\contentsline {paragraph}{PostGIS}{4}{section*.15}%
+\contentsline {subsubsection}{\numberline {4.1.3}DuckDB}{5}{subsubsection.4.1.3}%
+\contentsline {subsection}{\numberline {4.2}Datasets}{5}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}\gls {glos:dblp}}{5}{subsubsection.4.2.1}%
+\contentsline {paragraph}{Insertion into QLever:}{6}{section*.20}%
+\contentsline {paragraph}{Insertion into DuckDB and PostgreSQL:}{6}{section*.21}%
+\contentsline {subsubsection}{\numberline {4.2.2}OpenStreetMap Planet}{7}{subsubsection.4.2.2}%
+\contentsline {paragraph}{Insertion into QLever}{7}{section*.25}%
+\contentsline {paragraph}{Insertion into PostgreSQL}{7}{section*.26}%
+\contentsline {paragraph}{Insertion into DuckDB}{7}{section*.27}%
+\contentsline {subsection}{\numberline {4.3}Query Workloads}{7}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Metrics}{7}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Results}{8}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Experimental Setup}{8}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Experimental Results}{8}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Discussion}{9}{section.6}%
+\contentsline {section}{\numberline {7}Conclusion}{10}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Tables and References}{11}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Auto-complete in VSCode}{11}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}'', Quotations and Code}{12}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Clipboard Manager, Git and more}{13}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Glossary}{13}{subsection.7.5}%
+\contentsline {section}{Symbols}{I}{section*.43}%
+\contentsline {section}{List of Figures}{II}{section*.45}%
+\contentsline {section}{List of Tables}{III}{section*.46}%
+\contentsline {section}{List of Algorithms}{IV}{section*.46}%
+\contentsline {section}{Glossary}{V}{section*.48}%
+\contentsline {section}{References}{VI}{section*.50}%
+\contentsline {section}{Appendix}{VII}{section*.50}%

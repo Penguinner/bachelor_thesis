@@ -1,0 +1,19 @@
+<inproceedings mdate="2019-05-29" key="conf/spire/Ley02">
+    <author>Michael Ley</author>
+    <title>The DBLP Computer Science Bibliography: Evolution, Research Issues, Perspectives.</title>
+    <pages>1-10</pages>
+    <ee>https://doi.org/10.1007/3-540-45735-6_1</ee>
+    <year>2002</year>
+    <crossref>conf/spire/2002</crossref>
+    <booktitle>SPIRE</booktitle>
+    <url>db/conf/spire/spire2002.html#Ley02</url>
+</inproceedings>
+...
+<www mdate="2026-08-17" key="homepages/00/1">
+    <author>Michael Ley</author>
+    <title>Home Page</title>
+    <note type="affiliation">Schloss Dagstuhl LZI, dblp computer science bibliography, Trier, Germany</note>
+    <note type="affiliation">University of Trier, Department of Computer Science, Trier, Germany</note>
+    <url>https://orcid.org/0000-0001-7580-4351</url>
+    ...
+</www>

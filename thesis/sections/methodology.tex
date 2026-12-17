@@ -1,2 +1,89 @@
-\section{\iflanguage{english}{Methodology}{Herangehensweise}}\label{sec:methodology}
-\todo{Go over the setup of performance benchmark. Datasets. Conversion of the DBLP dataset to relational. Cache clearing. Reference to fair benchmarking.}
+\section{Methodology}\label{sec:methodology}
+In this section we first introduce the different database systems benchmarked.
+Then we go over the datasets used in the benchmark and how they are inserted into the database systems.
+After that we show excerpts of the queries used and explain reasoning behind their selection.
+Finally we define which and how metrics are measured.
+\todo[inline]{Go over the setup of performance benchmark. Datasets. Conversion of the DBLP dataset to relational. Cache clearing. Reference to fair benchmarking.}
+
+\subsection{Databases}
+
+\begin{table}
+    \centering
+    \caption{Database versions}\label{tab:db_version}
+    \begin{tabular}{llll}
+        \toprule
+        Database & Version & Spatial Module & Version\\
+        \midrule
+        PostgreSQL & 19.0-trixie & PostGIS & 19-3.7\\
+        DuckDB & 2.0.1& duckdb-spatial &  c5744ee\\
+        QLever & 0.6.0& - & - \\
+    \end{tabular}
+\end{table}
+
+\subsubsection{QLever}
+\todo[inline]{Quick Description of QLever mentioning core features. Reasoning behind selection.}
+\subsubsection{PostgreSQL}
+PostgreSQL is an open source \gls{glos:rdbms}, which is one of the most widely used databases in production.
+
+\todo[inline]{Quick Description of PostgreSQL. Reasoning for selection}
+\paragraph{PostGIS}
+PostGIS is an open source extension for PostgreSQL that adds support for geographic objects.
+It follows the simple features for SQL specification from the \gls{glos:ogc}.
+\todo[inline]{Quick Description of PostGIS in context of PostgreSQL}
+\subsubsection{DuckDB}
+DuckDB is an open source embedded \gls{glos:rdbms} with a focus on analytical query workloads, also known as \gls{glos:olap}.
+The database does this by utilizing a columnar-vectorized query execution engine\cite{MarkRaasveldt2019}, inspired by MonetDB/X100\cite{PeterBoncz2005}.
+Meaning query operations process large batches of values(a vector), instead of single rows, reducing the overhead present in traditional \gls{glos:rdbms}.
+Simplicity is one of the key characteristics DuckDB advertises itself with.
+There is no server software to maintain, like with PostgreSQL, since DuckDB is completely embedded within a host process.
+Has no external dependencies, needing only a C++17 compiler, which allows DuckDB to be compiled for all major operating systems and CPU architectures, and being able to run on resource-constraint devices as well as a multi-terabyte servers.
+DuckDB also offers a flexible extension mechanism allowing the definition of new data types, functions, file formats and syntax, e.g., duckdb-spatial and duckdb-osmium introduced later.
+\\ \todo[inline]{Maybe more in depth ?}
+We chose DuckDB for our benchmark because,
+\todo[inline]{Insert Reasoning for selection}
+\subsection{Datasets}
+Our benchmark uses the two datasets DBLP and OpenStreetMap-Planet. 
+We chose these datasets for their open accessibility, amount of datapoints and their data being good real-life excerpt to use in our benchmark.
+\subsubsection{\gls{glos:dblp}}
+\todo[inline]{insert citation for DBLP}
+Originally created in 1993 by the Universität Trier, and since 2018 operated and developed by Schloss Dagstuhl - Leibniz-Zentrum für Informatik, 
+the DBLP Computer Science Bibliography(DBLP) is a database providing access to bibliographic information about major computer science publications.
+The database encompasses 8.9 million publications with 4.2 million authors, and is openly accessible as either a RDF-dump\cite{DblpDumpRDF}, containing 1.6 billion triples, or as a XML-dump\cite{DblpDumpXML}.
+\paragraph{Insertion into QLever:}
+Since DBLP already provides us with a RDF-dump we can easily insert its data into QLever.
+For this we use the QLeverfile, provided by qlever-control, to read and execute the necessary commands needed to load the data.
+We deliberately chose to not use qlever-control itself, as in our benchmark setup this introduced unnecessary problems with the mounting of volumes.
+\paragraph{Insertion into DuckDB and PostgreSQL:}
+
+We chose to parse the XML-dump provided into relational model equal to the original dataset.
+
+\todo[inline]{Refrence dblp xml \autoref{dblp:XML}, and a UML diagramm \autoref{dblp:ER}}
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{assets/ER_diagram_dblp.pdf}
+    \caption{Entity-relationship model, in crow's foot notation, of parsed DBLP data}
+    \label{dblp:ER}
+\end{figure}
+
+\lstinputlisting[
+    tabsize=2,
+    frame=single,
+    breaklines=true,
+    language=XML,
+    label=dblp:XML,
+    basicstyle=\ttfamily\scriptsize,
+    float,
+    caption={Example snippet of the dblp XML-dump}
+]{assets/dblp_example.xml}
+\subsubsection{OpenStreetMap Planet}
+
+\todo[inline]{217 billion triples}
+\paragraph{Insertion into QLever}
+
+\paragraph{Insertion into PostgreSQL}
+
+\paragraph{Insertion into DuckDB}
+
+\subsection{Query Workloads}
+
+\subsection{Metrics}

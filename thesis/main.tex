@@ -1,6 +1,3 @@
-% Choose your language: The main language should be mentioned last.
-% Add a % in front of the next to rows to tell the compiler which row NOT to use. 
-% \documentclass[hidelinks, a4paper, 12pt, english, ngerman]{article}  % german thesis
 \documentclass[hidelinks, a4paper, 12pt, ngerman, english]{article}  % english thesis
 
 \input{setup}
@@ -11,12 +8,11 @@
 \pagenumbering{gobble}
 \include{sections/cover}
 \include{sections/information}
-\iflanguage{english}{\include{sections/declaration_english}}{\include{sections/declaration_german}}
+\include{sections/declaration_english}
 \include{sections/acknowledgements}
 
 \include{sections/quote}
 \include{sections/abstract}
-\include{sections/zusammenfassung}
 
 \include{sections/table_of_contents}
 \pagenumbering{arabic}
