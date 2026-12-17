@@ -36,7 +36,9 @@ pub struct PostgresConnection {
 }
 
 impl PostgresConnection {
+    /// Create new [`PostgresConnection`] and its docker container
     pub fn new(dataset: &Dataset) -> Result<Self, Box<dyn Error>> {
+        // Create directory for postgres data
         let _ = create_dir_all(format!("/extern/data/{}-postgresql", dataset.name()))?;
         // Get dependencies
         dataset.get_sql_dependencies();
@@ -273,6 +275,7 @@ impl PostgresConnection {
         info!("Inserted DBLP data into Postgres");
     }
 
+    /// Create a mpsc receiver to read the postgres logs while they are created
     fn create_log_reader(&self) -> mpsc::Receiver<String> {
         // Create log reader
         let (tx, log_rx) = mpsc::channel::<String>(256);
@@ -311,6 +314,7 @@ impl PostgresConnection {
         log_rx
     }
 
+    /// Reads postgres logs and returns latest runtime in ms
     pub fn read_latest_duration(&mut self) -> Result<u128, Box<dyn Error>> {
         const QUIET: Duration = Duration::from_millis(50);
         const DEADLINE: Duration = Duration::from_secs(60);
@@ -332,6 +336,7 @@ impl PostgresConnection {
                         if !duration.check_same_statement(&stmt_id) {
                             continue;
                         }
+                        // Adds different Query processing phases together for total time
                         match phase {
                             TimingPhase::Bind => duration.bind = ms,
                             TimingPhase::Parse => duration.parse = ms,
@@ -349,6 +354,7 @@ impl PostgresConnection {
         }
     }
 
+    /// Flush logs from mpsc receiver
     pub fn flush_logs(&mut self) {
         while self.log_rx.try_recv().is_ok() {}
     }
@@ -463,6 +469,7 @@ pub fn create_client() -> Client {
     }
 }
 
+/// Check if the Docker container is still starting up or has some other problem
 fn is_starting_up(err: &postgres::Error) -> bool {
     // 57P03 = cannot_connect_now: "the database system is starting up"
     if let Some(code) = err.code().map(|c| c.code()) {
@@ -472,6 +479,7 @@ fn is_starting_up(err: &postgres::Error) -> bool {
     }
 }
 
+/// Parses duration from log line to [`TimingPhase`], stmt_id and time in ms
 fn parse_duration_ms(line: &str) -> Option<(TimingPhase, String, f64)> {
     static RE: OnceLock<Regex> = OnceLock::new();
     let re = RE.get_or_init(|| {
