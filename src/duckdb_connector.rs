@@ -87,9 +87,9 @@ impl DuckDBConnection {
     fn load_spatial_module(&mut self) {
         info!("Load duckdb spatial module");
         self.connection
-            .execute("INSTALL osmium FROM community;", [])
+            .execute("INSTALL osmium FROM community VERSION 'c5744ee';", [])
             .unwrap();
-        self.connection.execute("INSTALL spatial;", []).unwrap();
+        self.connection.execute("INSTALL spatial VERSION 'v0.6.1';", []).unwrap();
         self.connection.execute("LOAD osmium;", []).unwrap();
         self.connection.execute("LOAD spatial;", []).unwrap();
     }
