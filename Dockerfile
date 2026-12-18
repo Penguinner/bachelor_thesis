@@ -24,14 +24,14 @@ RUN apt-get update && \
     ca-certificates \
     osm2pgsql \
     wget \
+    expect \
+    # Plotters dependecies
+    pkg-config \
+    libfreetype6-dev \
+    libfontconfig1-dev \
     && rm -rf /var/lib/apt/lists/*
 
 RUN curl -fsSL https://get.docker.com | sh
-
-# osm2rdf
-RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y git g++ libexpat1-dev cmake libbz2-dev libomp-dev zlib1g-dev expect
-RUN mkdir /app && git clone https://github.com/ad-freiburg/osm2rdf.git /app
-RUN cd /app/ && mkdir -p build && cd build && cmake .. && make -j
 
 # Copy needed files
 COPY --from=rust_builder /usr/local/cargo/bin/bachelor_thesis /usr/local/bin/bachelor_thesis
@@ -42,4 +42,4 @@ ENV RUST_BACKTRACE=1
 ENV PGPASSFILE="/usr/src/bachelor_thesis/.pgpass"
 
 #CMD ["bachelor_thesis", "-h"]
-CMD ["bachelor_thesis", "--osm-planet", "--dblp", "-q", "-p", "-d", "-r", "-a", "--hot"]
+CMD ["bachelor_thesis", "--osm-planet", "--dblp", "-q", "-p", "-d", "--hot", "-i 50"]

@@ -2,6 +2,7 @@ use crate::Database::QLever;
 #[cfg(feature = "duckdb")]
 use crate::duckdb_connector::DuckDBConnection;
 use crate::parser::Parser;
+use crate::plotter::create_plots;
 use crate::postgres_connector::PostgresConnection;
 use crate::qlever_connector::QLeverConnection;
 use async_compression::tokio::bufread::GzipDecoder;
@@ -19,7 +20,7 @@ use std::io::Write;
 use std::ops::Div;
 use std::path::Path;
 use std::process::Command;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use std::{matches, panic, unreachable, vec};
 use tokio::runtime::Runtime;
 use tokio_util::io::StreamReader;
@@ -27,6 +28,7 @@ use tokio_util::io::StreamReader;
 #[cfg(feature = "duckdb")]
 mod duckdb_connector;
 mod parser;
+mod plotter;
 mod postgres_connector;
 mod qlever_connector;
 
@@ -45,6 +47,7 @@ const AFFILIATIONS_FILE: &str = "/extern/data/affiliations.tsv";
 const ALIAS_FILE: &str = "/extern/data/aliases.tsv";
 
 fn main() {
+    let start = Instant::now();
     // Create directory for storing temporary data
     let _ = create_dir_all("/extern/data");
     let _ = create_dir_all("/extern/results");
@@ -99,15 +102,15 @@ fn main() {
             .join("\n")
     );
 
-    run_tests(
-        tests,
-        iter,
-        matches.get_flag("raw"),
-        matches.get_flag("aggregate"),
-        matches.get_flag("hot"),
-    );
+    let benchmarks = run_tests(tests, iter, matches.get_flag("hot"));
+    create_plots(benchmarks);
     clean_up();
-    info!("Finished Tests");
+    let end = Instant::now();
+    let dur = end - start;
+    let secs = dur.as_secs() % 60;
+    let mins = dur.as_secs() / 60;
+    let hours = dur.as_secs() / 3600;
+    info!("Finished Tests\n Total Runtime: {hours} hours {mins} minutes {secs} seconds");
 }
 
 fn setup_cli() -> clap::ArgMatches {
@@ -141,22 +144,6 @@ fn setup_cli() -> clap::ArgMatches {
                 .required(false),
         )
         .arg(
-            Arg::new("aggregate")
-                .short('a')
-                .long("aggregate")
-                .action(ArgAction::SetTrue)
-                .help("save aggregated results to tsv file")
-                .required(false),
-        )
-        .arg(
-            Arg::new("raw")
-                .short('r')
-                .long("raw")
-                .action(ArgAction::SetTrue)
-                .help("save raw results to tsv file")
-                .required(false),
-        )
-        .arg(
             Arg::new("qlever")
                 .short('q')
                 .long("qlever")
@@ -186,8 +173,13 @@ fn setup_cli() -> clap::ArgMatches {
         .get_matches()
 }
 
-fn run_tests(mut tests: Vec<Test>, iter: usize, raw: bool, aggregate: bool, hotrun: bool) {
+fn run_tests(
+    mut tests: Vec<Test>,
+    iter: usize,
+    hotrun: bool,
+) -> Vec<(Test, Vec<TestResult>, Vec<TestResult>)> {
     // Run Tests
+    let mut benchmarks: Vec<(Test, Vec<TestResult>, Vec<TestResult>)> = Vec::new();
     while let Some(t) = tests.pop() {
         let test = t;
         clear_cache().unwrap();
@@ -222,7 +214,8 @@ fn run_tests(mut tests: Vec<Test>, iter: usize, raw: bool, aggregate: bool, hotr
             info!("End hot run of Test: {name}");
         }
         // Save Results
-        save_results(&name, raw, aggregate, results, hot_results);
+        save_results(&name, &results, &hot_results);
+        benchmarks.push((test.clone(), results, hot_results));
         // Clean Up
         if !tests
             .iter()
@@ -236,65 +229,54 @@ fn run_tests(mut tests: Vec<Test>, iter: usize, raw: bool, aggregate: bool, hotr
         });
         info!("End of Test: {}", name);
     }
+
+    benchmarks
 }
 
 /// Write the results to their corresponding tsv files
-fn save_results(
-    name: &String,
-    raw: bool,
-    aggregate: bool,
-    results: Vec<TestResult>,
-    hot_results: Vec<TestResult>,
-) {
+fn save_results(name: &String, results: &Vec<TestResult>, hot_results: &Vec<TestResult>) {
     let _ = create_dir_all("/extern/results");
     // Write raw results to a tsv file
-    if raw {
-        info!("Write cold raw results");
-        write_results(
-            &results,
-            File::create(format!("/extern/results/{}-cold.raw.tsv", name)).unwrap(),
-        )
-        .unwrap_or_else(|e| {
-            error!("Failed while writing raw results of cold run {name} to file. {e}");
-        });
+    info!("Write cold raw results");
+    write_results(
+        results,
+        File::create(format!("/extern/results/{}-cold.raw.tsv", name)).unwrap(),
+    )
+    .unwrap_or_else(|e| {
+        error!("Failed while writing raw results of cold run {name} to file. {e}");
+    });
 
-        if !hot_results.is_empty() {
-            info!("Write hot raw results");
-            write_results(
-                &hot_results,
-                File::create(format!("/extern/results/{}-hot.raw.tsv", name)).unwrap(),
-            )
-            .unwrap_or_else(|e| {
-                error!("Failed while writing raw results of hot run {name} to file. {e}");
-            });
-        }
-    }
+    info!("Write hot raw results");
+    write_results(
+        hot_results,
+        File::create(format!("/extern/results/{}-hot.raw.tsv", name)).unwrap(),
+    )
+    .unwrap_or_else(|e| {
+        error!("Failed while writing raw results of hot run {name} to file. {e}");
+    });
+
     // Write aggregated results to a tsv file
-    if aggregate {
-        info!("Write cold aggregated results");
-        write_results_aggregated(
-            &results,
-            File::create(format!("/extern/results/{}-cold.aggregate.tsv", name)).unwrap(),
-        )
-        .unwrap_or_else(|e| {
-            error!("Failed while writing aggregate results of cold run {name} to file. {e}");
-        });
+    info!("Write cold aggregated results");
+    write_results_aggregated(
+        results,
+        File::create(format!("/extern/results/{}-cold.aggregate.tsv", name)).unwrap(),
+    )
+    .unwrap_or_else(|e| {
+        error!("Failed while writing aggregate results of cold run {name} to file. {e}");
+    });
 
-        if !hot_results.is_empty() {
-            info!("Write hot aggregate results");
-            write_results_aggregated(
-                &hot_results,
-                File::create(format!("/extern/results/{}-hot.aggregate.tsv", name)).unwrap(),
-            )
-            .unwrap_or_else(|e| {
-                error!("Failed while writing aggregate results of cold run {name} to file. {e}");
-            });
-        }
-    }
+    info!("Write hot aggregate results");
+    write_results_aggregated(
+        hot_results,
+        File::create(format!("/extern/results/{}-hot.aggregate.tsv", name)).unwrap(),
+    )
+    .unwrap_or_else(|e| {
+        error!("Failed while writing aggregate results of cold run {name} to file. {e}");
+    });
 }
 
 /// Struct storing info about the Performance Test
-#[derive(PartialEq, Eq, Debug)]
+#[derive(PartialEq, Eq, Debug, Clone)]
 pub struct Test {
     db: Database,
     dataset: Dataset,
@@ -405,7 +387,7 @@ impl Dataset {
                     PUBLICATION_AUTHORS_FILE,
                     AUTHOR_WEBSITES_FILE,
                     AFFILIATIONS_FILE,
-                    ALIAS_FILE
+                    ALIAS_FILE,
                 ];
                 for file in file_list {
                     let _ = remove_file(file);
@@ -421,10 +403,9 @@ impl Dataset {
 impl Ord for Dataset {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         match (self, other) {
-            (Dataset::Dblp, Dataset::Dblp) => std::cmp::Ordering::Equal,
             (Dataset::Dblp, Dataset::OsmPlanet) => std::cmp::Ordering::Greater,
             (Dataset::OsmPlanet, Dataset::Dblp) => std::cmp::Ordering::Less,
-            (Dataset::OsmPlanet, Dataset::OsmPlanet) => std::cmp::Ordering::Equal,
+            _ => std::cmp::Ordering::Equal,
         }
     }
 }
@@ -447,12 +428,12 @@ pub enum Database {
 
 impl Database {
     /// Returns name of database
-    pub fn name(&self) -> &str {
+    pub fn name(&self) -> String {
         match self {
-            Database::QLever => "qlever",
+            Database::QLever => "QLever".to_string(),
             #[cfg(feature = "duckdb")]
-            Database::DuckDB => "duckdb",
-            Database::Postgres => "postgres",
+            Database::DuckDB => "DuckDB".to_string(),
+            Database::Postgres => "PostgreSQL".to_string(),
         }
     }
 
@@ -473,15 +454,9 @@ impl Database {
 impl Ord for Database {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         match (self, other) {
-            (QLever, QLever) => std::cmp::Ordering::Equal,
-            (QLever, Database::DuckDB) => std::cmp::Ordering::Less,
-            (QLever, Database::Postgres) => std::cmp::Ordering::Less,
-            (Database::DuckDB, QLever) => std::cmp::Ordering::Greater,
-            (Database::DuckDB, Database::DuckDB) => std::cmp::Ordering::Equal,
-            (Database::DuckDB, Database::Postgres) => std::cmp::Ordering::Equal,
-            (Database::Postgres, QLever) => std::cmp::Ordering::Greater,
-            (Database::Postgres, Database::DuckDB) => std::cmp::Ordering::Equal,
-            (Database::Postgres, Database::Postgres) => std::cmp::Ordering::Equal,
+            (QLever, _) => std::cmp::Ordering::Less,
+            (_, QLever) => std::cmp::Ordering::Greater,
+            _ => std::cmp::Ordering::Equal,
         }
     }
 }
@@ -844,8 +819,8 @@ async fn download_attempt(
 
 #[cfg(test)]
 mod tests {
-    use std::{assert_ne, fs::File};
     use std::io::Read;
+    use std::{assert_ne, fs::File};
     use tempfile::TempDir;
 
     use super::*;
@@ -1027,7 +1002,13 @@ mod tests {
             .rev()
             .collect();
 
-        assert_eq!(Some(&Test { db: Database::QLever, dataset: Dataset::OsmPlanet}), tests.last());
+        assert_eq!(
+            Some(&Test {
+                db: Database::QLever,
+                dataset: Dataset::OsmPlanet
+            }),
+            tests.last()
+        );
         assert_eq!(Dataset::Dblp, tests.first().unwrap().dataset);
         assert_ne!(Database::QLever, tests.first().unwrap().db);
     }

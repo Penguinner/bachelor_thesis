@@ -119,7 +119,7 @@ impl QLeverConnection {
         )
         .unwrap();
         // Create Index
-        let mut command = format! {
+        let mut command = format!(
             "docker run --rm -u $(id -u):$(id -g) \
             -v /etc/localtime:/etc/localtime:ro \
             -v ~/extern/data/{name}-qlever:/index \
@@ -129,7 +129,7 @@ impl QLeverConnection {
             --entrypoint bash \
             docker.io/adfreiburg/qlever:0.6.0 \
             -c '"
-        };
+        );
 
         // Add files arguments
         let mut vocab = "on-disk-compressed";
@@ -508,9 +508,12 @@ impl QleverFile {
     }
 
     pub fn set_benchmark_settings(&mut self) {
-        self.index.insert("STXXL_MEMORY".to_string(), "96G".to_string());
-        self.server.insert("MEMORY_FOR_QUERIES".to_string(), "96G".to_string());
-        self.server.insert("TIMEOUT".to_string(), "600s".to_string());
+        self.index
+            .insert("STXXL_MEMORY".to_string(), "96G".to_string());
+        self.server
+            .insert("MEMORY_FOR_QUERIES".to_string(), "96G".to_string());
+        self.server
+            .insert("TIMEOUT".to_string(), "600s".to_string());
     }
 }
 
@@ -560,7 +563,7 @@ fn command_assist(
         "executed_command: {}",
         command_str.to_string() + " " + args.join(" ").as_str()
     );
-    info!("status: {}", &command.status);
+    info!("status: {}", command.status);
     info!("stdout:\n{}", String::from_utf8_lossy(&command.stdout));
     info!("stderr:\n{}", String::from_utf8_lossy(&command.stderr));
     if command.status.success() {

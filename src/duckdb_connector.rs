@@ -27,10 +27,7 @@ impl DuckDBConnection {
         let mut config = Config::default();
         config = config.max_memory("96GB").unwrap();
         let mut conn = DuckDBConnection {
-            connection: Connection::open_with_flags(
-                "db.duckdb",
-                config
-        ).unwrap(),
+            connection: Connection::open_with_flags("db.duckdb", config).unwrap(),
         };
         // Additional initialization depending on dataset
         match dataset {
@@ -89,7 +86,9 @@ impl DuckDBConnection {
         self.connection
             .execute("INSTALL osmium FROM community VERSION 'c5744ee';", [])
             .unwrap();
-        self.connection.execute("INSTALL spatial VERSION 'v0.6.1';", []).unwrap();
+        self.connection
+            .execute("INSTALL spatial VERSION 'v0.6.1';", [])
+            .unwrap();
         self.connection.execute("LOAD osmium;", []).unwrap();
         self.connection.execute("LOAD spatial;", []).unwrap();
     }
@@ -180,7 +179,10 @@ impl DuckDBConnection {
                 let duration = self.read_duration_from_profiling().unwrap();
                 // Count duration longer as 10 mins as a failure since duckdb doesn't implement timeout
                 if duration >= 600000 {
-                    info!("Query: {0}\n Exceeded timeout of 10min with {duration}ms", query);
+                    info!(
+                        "Query: {0}\n Exceeded timeout of 10min with {duration}ms",
+                        query
+                    );
                     return Err("Query took longer than 10 min".into());
                 }
                 let rows = stmt.row_count();

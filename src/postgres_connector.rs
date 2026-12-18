@@ -39,7 +39,7 @@ impl PostgresConnection {
     /// Create new [`PostgresConnection`] and its docker container
     pub fn new(dataset: &Dataset) -> Result<Self, Box<dyn Error>> {
         // Create directory for postgres data
-        let _ = create_dir_all(format!("/extern/data/{}-postgresql", dataset.name()))?;
+        create_dir_all(format!("/extern/data/{}-postgresql", dataset.name()))?;
         // Get dependencies
         dataset.get_sql_dependencies();
         // Startup Docker container
@@ -97,14 +97,12 @@ impl PostgresConnection {
                 host_config: Some(HostConfig {
                     port_bindings: Some(port_bindings),
                     memory: Some(103079215104), // 96 GB in bytes
-                    mounts: Some(vec![
-                        Mount {
-                            target: Some("/var/lib/postgresql".to_string()),
-                            source: Some(format!("/extern/data/{}-postgresql", dataset.name())),
-                            typ: Some(MountType::BIND),
-                            ..Default::default()
-                        }
-                    ]),
+                    mounts: Some(vec![Mount {
+                        target: Some("/var/lib/postgresql".to_string()),
+                        source: Some(format!("/extern/data/{}-postgresql", dataset.name())),
+                        typ: Some(MountType::BIND),
+                        ..Default::default()
+                    }]),
                     ..Default::default()
                 }),
                 exposed_ports: Some(vec![String::from("5432/tcp")]),
@@ -217,7 +215,7 @@ impl PostgresConnection {
             ])
             .output()
             .unwrap();
-        debug!("status: {}", &osm2pgsql.status);
+        debug!("status: {}", osm2pgsql.status);
         debug!("stdout:\n{}", String::from_utf8_lossy(&osm2pgsql.stdout));
         debug!("stderr:\n{}", String::from_utf8_lossy(&osm2pgsql.stderr));
         info!("Finished creating tables and inserting data for OSM");
@@ -416,7 +414,7 @@ impl PostgresConnection {
                 .unwrap();
         });
         // Remove mounted files from host
-        let _ = remove_dir(format!("/extern/data/{}-postgresql", self.dataset.name()))?;
+        remove_dir(format!("/extern/data/{}-postgresql", self.dataset.name()))?;
         Ok(())
     }
 }

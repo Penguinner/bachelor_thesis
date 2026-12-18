@@ -12,10 +12,10 @@ use regex::Regex;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::error::Error;
-use std::fmt;
 use std::fs::{File, OpenOptions, exists};
 use std::io::BufReader;
 use std::str::FromStr;
+use std::{fmt, mem};
 
 /// Parser for parsing the DBLP xml data into a SQL structure
 pub struct Parser {
@@ -711,10 +711,7 @@ impl Person {
 
     /// Check if has at least [`Person::name`]
     fn check_valid(&self) -> bool {
-        if self.name.is_empty() {
-            return false;
-        }
-        true
+        !self.name.is_empty()
     }
 }
 
@@ -773,7 +770,7 @@ impl WriteManager {
         self.venues.push(venue);
         // If list of venue exceeds 10000 write all of them to file
         if self.venues.len() == 10000 {
-            let stores = self.venues.drain(0..).collect();
+            let stores = mem::take(&mut self.venues);
             WriteManager::write_to_file(VENUE_FILE, stores);
         }
     }
@@ -784,7 +781,7 @@ impl WriteManager {
         self.publishers.push(publisher);
         // If list of publishers exceeds 10000 write all of them to file
         if self.publishers.len() == 10000 {
-            let stores = self.publishers.drain(0..).collect();
+            let stores = mem::take(&mut self.publishers);
             WriteManager::write_to_file(PUBLISHER_FILE, stores);
         }
     }
@@ -795,7 +792,7 @@ impl WriteManager {
         self.editors.push(editor);
         // If list of editors exceeds 10000 write all of them to file
         if self.editors.len() == 10000 {
-            let stores = self.editors.drain(0..).collect();
+            let stores = mem::take(&mut self.editors);
             WriteManager::write_to_file(EDITOR_FILE, stores);
         }
     }
@@ -806,7 +803,7 @@ impl WriteManager {
         self.authors.push(author);
         // If list of authors exceeds 10000 write all of them to file
         if self.authors.len() == 10000 {
-            let stores = self.authors.drain(0..).collect();
+            let stores = mem::take(&mut self.authors);
             WriteManager::write_to_file(AUTHOR_FILE, stores);
         }
     }
@@ -817,7 +814,7 @@ impl WriteManager {
         self.publications.push(publication);
         // If list of authors exceeds 10000 write all of them to file
         if self.publications.len() == 10000 {
-            let stores = self.publications.drain(0..).collect();
+            let stores = mem::take(&mut self.publications);
             WriteManager::write_to_file(PUBLICATION_FILE, stores);
         }
     }
@@ -828,7 +825,7 @@ impl WriteManager {
         self.resources.push(resource);
         // If list of resources exceeds 10000 write all of them to file
         if self.resources.len() == 10000 {
-            let stores = self.resources.drain(0..).collect();
+            let stores = mem::take(&mut self.resources);
             WriteManager::write_to_file(RESOURCES_FILE, stores);
         }
     }
@@ -839,7 +836,7 @@ impl WriteManager {
         self.publication_editors.push(pub_editor);
         // If list of publication editors exceeds 10000 write all of them to file
         if self.publication_editors.len() == 10000 {
-            let stores = self.publication_editors.drain(0..).collect();
+            let stores = mem::take(&mut self.publication_editors);
             WriteManager::write_to_file(PUBLICATION_EDITOR_FILE, stores);
         }
     }
@@ -850,7 +847,7 @@ impl WriteManager {
         self.references.push(reference);
         // If list of refrences exceeds 10000 write all of them to file
         if self.references.len() == 10000 {
-            let stores = self.references.drain(0..).collect();
+            let stores = mem::take(&mut self.references);
             WriteManager::write_to_file(REFERENCE_FILE, stores);
         }
     }
@@ -861,7 +858,7 @@ impl WriteManager {
         self.publication_authors.push(pub_auth);
         // If list of publication authors exceeds 10000 write all of them to file
         if self.publication_authors.len() == 10000 {
-            let stores = self.publication_authors.drain(0..).collect();
+            let stores = mem::take(&mut self.publication_authors);
             WriteManager::write_to_file(PUBLICATION_AUTHORS_FILE, stores);
         }
     }
@@ -872,7 +869,7 @@ impl WriteManager {
         self.author_websites.push(auth_web);
         // If list of author websites exceeds 10000 write all of them to file
         if self.author_websites.len() == 10000 {
-            let stores = self.author_websites.drain(0..).collect();
+            let stores = mem::take(&mut self.author_websites);
             WriteManager::write_to_file(AUTHOR_WEBSITES_FILE, stores);
         }
     }
@@ -883,7 +880,7 @@ impl WriteManager {
         self.affiliations.push(aff);
         // If list of affiliations exceeds 10000 write all of them to file
         if self.affiliations.len() == 10000 {
-            let stores = self.affiliations.drain(0..).collect();
+            let stores = mem::take(&mut self.affiliations);
             WriteManager::write_to_file(AFFILIATIONS_FILE, stores);
         }
     }
@@ -894,7 +891,7 @@ impl WriteManager {
         self.aliases.push(alias);
         // If list of aliases exceeds 10000 write them to file
         if self.aliases.len() == 10000 {
-            let stores = self.aliases.drain(0..).collect();
+            let stores = mem::take(&mut self.aliases);
             WriteManager::write_to_file(ALIAS_FILE, stores);
         }
     }
@@ -903,62 +900,62 @@ impl WriteManager {
     pub fn finalize(&mut self) {
         // Venues
         if !self.venues.is_empty() {
-            let stores = self.venues.drain(0..).collect();
+            let stores = mem::take(&mut self.venues);
             WriteManager::write_to_file(VENUE_FILE, stores);
         }
         // Publishers
         if !self.publishers.is_empty() {
-            let stores = self.publishers.drain(0..).collect();
+            let stores = mem::take(&mut self.publishers);
             WriteManager::write_to_file(PUBLISHER_FILE, stores);
         }
         // Editors
         if !self.editors.is_empty() {
-            let stores = self.editors.drain(0..).collect();
+            let stores = mem::take(&mut self.editors);
             WriteManager::write_to_file(EDITOR_FILE, stores);
         }
         // Affiliations
         if !self.affiliations.is_empty() {
-            let stores = self.affiliations.drain(0..).collect();
+            let stores = mem::take(&mut self.affiliations);
             WriteManager::write_to_file(AFFILIATIONS_FILE, stores);
         }
         // Authors
         if !self.authors.is_empty() {
-            let stores = self.authors.drain(0..).collect();
+            let stores = mem::take(&mut self.authors);
             WriteManager::write_to_file(AUTHOR_FILE, stores);
         }
         // Publications
         if !self.publications.is_empty() {
-            let stores = self.publications.drain(0..).collect();
+            let stores = mem::take(&mut self.publications);
             WriteManager::write_to_file(PUBLICATION_FILE, stores);
         }
         // Resources
         if !self.resources.is_empty() {
-            let stores = self.resources.drain(0..).collect();
+            let stores = mem::take(&mut self.resources);
             WriteManager::write_to_file(RESOURCES_FILE, stores);
         }
         // Publication Editors
         if !self.publication_editors.is_empty() {
-            let stores = self.publication_editors.drain(0..).collect();
+            let stores = mem::take(&mut self.publication_editors);
             WriteManager::write_to_file(PUBLICATION_EDITOR_FILE, stores);
         }
         // References
         if !self.references.is_empty() {
-            let stores = self.references.drain(0..).collect();
+            let stores = mem::take(&mut self.references);
             WriteManager::write_to_file(REFERENCE_FILE, stores);
         }
         // Publication Authors
         if !self.publication_authors.is_empty() {
-            let stores = self.publication_authors.drain(0..).collect();
+            let stores = mem::take(&mut self.publication_authors);
             WriteManager::write_to_file(PUBLICATION_AUTHORS_FILE, stores);
         }
         // Author Websites
         if !self.author_websites.is_empty() {
-            let stores = self.author_websites.drain(0..).collect();
+            let stores = mem::take(&mut self.author_websites);
             WriteManager::write_to_file(AUTHOR_WEBSITES_FILE, stores);
         }
         // Aliases
         if !self.aliases.is_empty() {
-            let stores = self.aliases.drain(0..).collect();
+            let stores = mem::take(&mut self.aliases);
             WriteManager::write_to_file(ALIAS_FILE, stores);
         }
     }
