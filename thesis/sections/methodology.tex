@@ -87,12 +87,101 @@ The dataset is openly accessible as either a RDF-dump, containing 1.6 billion tr
 \subsection{Query Workloads}
 For the query workloads, for each of the datasets, we separated the queries into micro- and macro-benchmarks.
 With micro-benchmarks benchmarking features of the database, while trying to isolate them as much as possible.
-And macro-benchmarks simulating query workloads that might be expected in a normal use case.
+This allows us to compare the database systems on a feature based level.
+%For this we use \lstinline[language=sql]|COUNT(*)|, where applicable, to avoid result materialization.
+And macro-benchmarks benchmarking more complex query workloads that might be expected in a normal use case.
+
+All the 
 
 \subsubsection{\gls{glos:dblp} Workloads}
-For the micro-benchmarks on the \gls{glos:dblp}-dataset we focused on the basic operations of a database.
+For the micro-benchmarks we focused on the basic operations of a database.
+We benchmark the basic aggregation functions, i.e. \lstinline[language=sql]|COUNT, MAX, MIN, AVG, SUM|.
+The union, excerpt/minus, left join/optional and materialization benchmarks are all also tested on a small and large result size, to check how their performance changes with scale.
+Basic string operations, for example a regular expression, a contains check or the length of a string, are also benchmarked.
+For some of the string operation missing from a database, we had to use the existing operations to mimick the intended output.
+\\\\
+For the macro-benchmarks we designed 5 queries requiring a series of operations.
+We query for example, the co-author with which the author has the most amount of papers in common for every author.
+As shown in \autoref{ex:postgres_dblp}, \autoref{ex:duckdb_dblp} and \autoref{ex:qlever_dblp}, the query requires several join operations, as well as ordering, grouping and aggregating over the dataset.
 
+\lstinputlisting[
+    tabsize=2,
+    frame=single,
+    breaklines=true,
+    language=sql,
+    label=ex:postgres_dblp,
+    basicstyle=\scriptsize,
+    float,
+    caption={Example for PostgreSQL macro-benchmark on \gls{glos:dblp}}
+]{assets/macro_dblp_postgres.sql}
+
+\lstinputlisting[
+    tabsize=2,
+    frame=single,
+    breaklines=true,
+    language=sql,
+    label=ex:duckdb_dblp,
+    basicstyle=\scriptsize,
+    float,
+    caption={Example for DuckDB macro-benchmark on \gls{glos:dblp}}
+]{assets/macro_dblp_duckdb.sql}
+
+\lstinputlisting[
+    tabsize=2,
+    frame=single,
+    breaklines=true,
+    language=sparql,
+    label=ex:qlever_dblp,
+    basicstyle=\scriptsize,
+    float,
+    caption={Example for QLever macro-benchmark on \gls{glos:dblp}}
+]{assets/macro_dblp_qlever.sparql}
 
 \subsubsection{\gls{glos:osm} Workloads}
+For the micro-benchmarks we focused on covering \gls{glos:de9im} predicate functions, as well as the centroid and envelope functions.
+To cover the \gls{glos:de9im} functions we apply them between all the geometries and a few selected geometries defined via a \gls{glos:wkt} literal.
+The geometries, defined via the \gls{glos:wkt} literal include a point, a line, a polygon with a hole and a multipolygon.
+In \autoref{ex:postgres_geo}, \autoref{ex:duckdb_geo} and \autoref{ex:qlever_geo} we see the template used to create these queries.
+We also took into consideration that for some function and geometry combinations there cannot be a result, for example the overlapping of a line and a polygon.
+For these we either omitted the query entirely (overlapping of a point), or removed the specific union from the \gls{glos:sql} queries.
+We chose this approach to exhaustively compare the spatial engines used and keep the results fair.
+The choice to use custom \gls{glos:wkt} literals instead of comparing in the dataset stems in keeping the benchmark comparable, since QLever precomputes all \gls{glos:de9im} relations between the geometries in \gls{glos:osm}\cite{HannahBast2021}.
+\\\\
+In the macro-benchmark part we use distance, length and area functions to benchmark the average use-case.
+We query for example the 1000 closest restaurants around a point, mimicking a map software request.
+For this query the database engine needs to calculate the distance to the point, order them by distance and limit the result to the top 1000.
+
+\lstinputlisting[
+    tabsize=2,
+    frame=single,
+    breaklines=true,
+    language=sql,
+    label=ex:postgres_geo,
+    basicstyle=\scriptsize,
+    float,
+    caption={Template for PostgreSQL \gls{glos:de9im} function micro-benchmark}
+]{assets/de9im_example_postgre.sql}
+
+\lstinputlisting[
+    tabsize=2,
+    frame=single,
+    breaklines=true,
+    language=sql,
+    label=ex:duckdb_geo,
+    basicstyle=\scriptsize,
+    float,
+    caption={Template for DuckDB \gls{glos:de9im} function micro-benchmark}
+]{assets/de9im_example_duckdb.sql}
+
+\lstinputlisting[
+    tabsize=2,
+    frame=single,
+    breaklines=true,
+    language=sparql,
+    label=ex:qlever_geo,
+    basicstyle=\scriptsize,
+    float,
+    caption={Template for QLever \gls{glos:de9im} function micro-benchmark}
+]{assets/de9im_example_qlever.sparql}
 
 \subsection{Metrics}

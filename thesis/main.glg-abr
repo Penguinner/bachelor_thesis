@@ -1,0 +1,10 @@
+This is makeindex, version 2.17 [TeX Live 2025] (kpathsea + Thai support).
+Scanning style file ./main.ist...........................done (27 attributes redefined, 0 ignored).
+Scanning input file main.glo-abr...
+!! Input index error (file = main.glo-abr, line = 1):
+   -- Illegal page number  or page_precedence rnaRA.
+.done (25 entries accepted, 1 rejected).
+Sorting entries....done (114 comparisons).
+Generating output file main.gls-abr....done (32 lines written, 0 warnings).
+Output written in main.gls-abr.
+Transcript written in main.glg-abr.

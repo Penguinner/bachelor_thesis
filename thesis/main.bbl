@@ -1,18 +1,21 @@
 \begin{thebibliography}{1}
 
-\bibitem{DuckDbPyPI}
-Duckdb pypi stats.
-\newblock URL: \url{https://www.duckdbstats.com/}.
+\bibitem{HannahBast2021}
+Hannah Bast, Patrick Brosi, Johannes Kalmbach, and Axel Lehmann.
+\newblock An efficient {RDF} converter and {SPARQL} endpoint for the complete openstreetmap data.
+\newblock In Xiaofeng Meng, Fusheng Wang, Chang{-}Tien Lu, Yan Huang, Shashi Shekhar, and Xing Xie, editors, {\em {SIGSPATIAL} '21: 29th International Conference on Advances in Geographic Information Systems, Virtual Event / Beijing, China, November 2-5, 2021}, pages 536--539. {ACM}, 2021.
+\newblock \href {https://doi.org/10.1145/3474717.3484256} {\path{doi:10.1145/3474717.3484256}}.
 
 \bibitem{PeterBoncz2005}
 Peter Boncz, Marcin Zukowski, and Niels Nes.
 \newblock Monetdb/x100: Hyper-pipelining query execution.
 \newblock In {\em Cidr}, volume~5, pages 225--237, 2005.
 
-\bibitem{latex-template}
-Leander Bürkin.
-\newblock {\em LaTeX-Template}.
-\newblock Fachschaft TF Freiburg, 2025.
+\bibitem{DuckDbPyPI}
+Python~Software Foundation.
+\newblock Duckdb pypi stats.
+\newblock \url{https://pypistats.org/packages/duckdb}.
+\newblock Accessed: 2026-12-21.
 
 \bibitem{MarkRaasveldt2019}
 Mark Raasveldt and Hannes Mühleisen.

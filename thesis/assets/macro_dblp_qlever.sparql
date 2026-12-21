@@ -1,0 +1,27 @@
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+
+SELECT ?author ?co_author ?count_paper WHERE {
+  {
+    SELECT ?author ?co_author (COUNT(DISTINCT ?paper) AS ?count_paper) WHERE {
+      ?paper dblp:authoredBy ?author .
+      ?paper dblp:authoredBy ?co_author .
+      FILTER (?author != ?co_author)
+    }
+    GROUP BY ?author ?co_author
+  }
+  {
+    SELECT ?author (MAX(?c) AS ?max_paper) WHERE {
+      {
+        SELECT ?author ?co_author (COUNT(DISTINCT ?paper) AS ?c) WHERE {
+          ?paper dblp:authoredBy ?author .
+          ?paper dblp:authoredBy ?co_author .
+          FILTER (?author != ?co_author)
+        }
+        GROUP BY ?author ?co_author
+      }
+    }
+    GROUP BY ?author
+  }
+  FILTER (?count_paper = ?max_paper)
+}
+ORDER BY DESC(?count_paper) ?author
