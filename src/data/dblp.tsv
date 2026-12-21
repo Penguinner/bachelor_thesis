@@ -7,41 +7,37 @@ SELECT (Count(*) as ?count) WHERE {
 }
 
 "
-Max	SELECT MAX(papers) FROM (SELECT COUNT(*) AS papers FROM PublicationAuthors GROUP BY author_id ) AS paper_count;	SELECT MAX(papers) FROM (SELECT COUNT(*) AS papers FROM PublicationAuthors GROUP BY author_id ) AS paper_count;	"PREFIX dblp: <https://dblp.org/rdf/schema#>
-SELECT (MAX(?count_paper) as ?agg) WHERE { 
-  { SELECT ?author (COUNT(DISTINCT ?paper) as ?count_paper) {
-	?paper dblp:authoredBy ?author .
-  }
-  GROUP BY ?author
-  }
+Max	SELECT MAX(year) FROM Publications;	SELECT MAX(year) FROM Publications;	"PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT (MAX(YEAR(?year)) as ?agg) WHERE {
+  ?p dblp:yearOfPublication ?year .
 }
 "
-Min	SELECT MIN(papers) FROM (SELECT COUNT(*) AS papers FROM PublicationAuthors GROUP BY author_id ) AS paper_count;	SELECT MIN(papers) FROM (SELECT COUNT(*) AS papers FROM PublicationAuthors GROUP BY author_id ) AS paper_count;	"PREFIX dblp: <https://dblp.org/rdf/schema#>
-SELECT (MIN(?count_paper) as ?agg) WHERE { 
-  { SELECT ?author (COUNT(DISTINCT ?paper) as ?count_paper) {
-	?paper dblp:authoredBy ?author .
-  }
-  GROUP BY ?author
-  }
+Min	SELECT MIN(year) FROM Publications;	SELECT MIN(year) FROM Publications;	"PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT (MIN(YEAR(?year)) as ?agg) WHERE {
+  ?p dblp:yearOfPublication ?year .
 }
+
 "
-Avg	SELECT AVG(papers) FROM (SELECT COUNT(*) AS papers FROM PublicationAuthors GROUP BY author_id ) AS paper_count;	SELECT AVG(papers) FROM (SELECT COUNT(*) AS papers FROM PublicationAuthors GROUP BY author_id ) AS paper_count;	"PREFIX dblp: <https://dblp.org/rdf/schema#>
-SELECT (AVG(?count_paper) as ?agg) WHERE { 
-  { SELECT ?author (COUNT(DISTINCT ?paper) as ?count_paper) {
-	?paper dblp:authoredBy ?author .
-  }
-  GROUP BY ?author
-  }
-}"
-Sum	SELECT SUM(papers) FROM (SELECT COUNT(*) AS papers FROM PublicationAuthors GROUP BY author_id ) AS paper_count;	SELECT SUM(papers) FROM (SELECT COUNT(*) AS papers FROM PublicationAuthors GROUP BY author_id ) AS paper_count;	"PREFIX dblp: <https://dblp.org/rdf/schema#>
-SELECT (SUM(?count_paper) as ?agg) WHERE { 
-  { SELECT ?author (COUNT(DISTINCT ?paper) as ?count_paper) {
-	?paper dblp:authoredBy ?author .
-  }
-  GROUP BY ?author
-  }
-}"
-Concat	SELECT pub.id, string_agg(Authors.name, ',') FROM Publications as pub LEFT JOIN PublicationAuthors as pubauth ON pubauth.publication_id = pub.id LEFT JOIN Authors ON pubauth.author_id = Authors.key GROUP BY pub.id;	SELECT pub.id, string_agg(Authors.name) FROM Publications as pub LEFT JOIN PublicationAuthors as pubauth ON pubauth.publication_id = pub.id LEFT JOIN Authors ON pubauth.author_id = Authors.key GROUP BY pub.id;	"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT ?paper (GROUP_CONCAT(?author_label) as ?labels) WHERE { ?paper dblp:authoredBy ?author . ?author rdfs:label ?author_label . } GROUP BY ?paper"
+Avg	SELECT AVG(year) FROM Publications;	SELECT AVG(year) FROM Publications;	"PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT (AVG(YEAR(?year)) as ?agg) WHERE {
+  ?p dblp:yearOfPublication ?year .
+}
+
+"
+Sum	SELECT SUM(year) FROM Publications;	SELECT SUM(year) FROM Publications;	"PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT (SUM(YEAR(?year)) as ?agg) WHERE {
+  ?p dblp:yearOfPublication ?year .
+}
+
+"
+Concat	SELECT year, string_agg(title) FROM Publications GROUP BY year;	SELECT year, string_agg(title) FROM Publications GROUP BY year;	"PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?year (GROUP_CONCAT(?title) AS ?labels) WHERE {
+  ?p dblp:title ?title .
+  ?paper dblp:yearOfPublication ?year .
+}
+GROUP BY ?year
+
+"
 Contains/ Like	"SELECT COUNT(*) FROM Publications WHERE title LIKE '%Database%';"	"SELECT COUNT(*) FROM Publications WHERE title LIKE '%Database%';"	"PREFIX dblp: <https://dblp.org/rdf/schema#>
 SELECT (COUNT(*) as ?count) WHERE {
   ?paper dblp:title ?title .
