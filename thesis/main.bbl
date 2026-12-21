@@ -1,12 +1,8 @@
 \begin{thebibliography}{1}
 
-\bibitem{DblpDumpRDF}
-Dblp rdf-dump.
-\newblock URL: \url{https://dblp.org/rdf/dblp.ttl.gz}.
-
-\bibitem{DblpDumpXML}
-Dblp xml-dump.
-\newblock URL: \url{https://dblp.org/xml/dblp.xml.gz}.
+\bibitem{DuckDbPyPI}
+Duckdb pypi stats.
+\newblock URL: \url{https://www.duckdbstats.com/}.
 
 \bibitem{PeterBoncz2005}
 Peter Boncz, Marcin Zukowski, and Niels Nes.

@@ -14,13 +14,15 @@
 \contentsline {subsubsection}{\numberline {4.1.3}DuckDB}{5}{subsubsection.4.1.3}%
 \contentsline {subsection}{\numberline {4.2}Datasets}{5}{subsection.4.2}%
 \contentsline {subsubsection}{\numberline {4.2.1}\gls {glos:dblp}}{5}{subsubsection.4.2.1}%
-\contentsline {paragraph}{Insertion into QLever:}{6}{section*.20}%
-\contentsline {paragraph}{Insertion into DuckDB and PostgreSQL:}{6}{section*.21}%
+\contentsline {paragraph}{Insertion into QLever:}{6}{section*.19}%
+\contentsline {paragraph}{Insertion into DuckDB and PostgreSQL:}{6}{section*.20}%
 \contentsline {subsubsection}{\numberline {4.2.2}OpenStreetMap Planet}{7}{subsubsection.4.2.2}%
-\contentsline {paragraph}{Insertion into QLever}{7}{section*.25}%
-\contentsline {paragraph}{Insertion into PostgreSQL}{7}{section*.26}%
-\contentsline {paragraph}{Insertion into DuckDB}{7}{section*.27}%
+\contentsline {paragraph}{Insertion into QLever}{7}{section*.24}%
+\contentsline {paragraph}{Insertion into PostgreSQL}{7}{section*.25}%
+\contentsline {paragraph}{Insertion into DuckDB}{7}{section*.26}%
 \contentsline {subsection}{\numberline {4.3}Query Workloads}{7}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}\gls {glos:dblp} Workloads}{7}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}\gls {glos:osm} Workloads}{7}{subsubsection.4.3.2}%
 \contentsline {subsection}{\numberline {4.4}Metrics}{7}{subsection.4.4}%
 \contentsline {section}{\numberline {5}Results}{8}{section.5}%
 \contentsline {subsection}{\numberline {5.1}Experimental Setup}{8}{subsection.5.1}%
@@ -32,10 +34,10 @@
 \contentsline {subsection}{\numberline {7.3}'', Quotations and Code}{12}{subsection.7.3}%
 \contentsline {subsection}{\numberline {7.4}Clipboard Manager, Git and more}{13}{subsection.7.4}%
 \contentsline {subsection}{\numberline {7.5}Glossary}{13}{subsection.7.5}%
-\contentsline {section}{Symbols}{I}{section*.43}%
-\contentsline {section}{List of Figures}{II}{section*.45}%
-\contentsline {section}{List of Tables}{III}{section*.46}%
-\contentsline {section}{List of Algorithms}{IV}{section*.46}%
-\contentsline {section}{Glossary}{V}{section*.48}%
-\contentsline {section}{References}{VI}{section*.50}%
-\contentsline {section}{Appendix}{VII}{section*.50}%
+\contentsline {section}{Symbols}{I}{section*.42}%
+\contentsline {section}{List of Figures}{II}{section*.44}%
+\contentsline {section}{List of Tables}{III}{section*.45}%
+\contentsline {section}{List of Algorithms}{IV}{section*.45}%
+\contentsline {section}{Glossary}{V}{section*.47}%
+\contentsline {section}{References}{VI}{section*.49}%
+\contentsline {section}{Appendix}{VII}{section*.49}%

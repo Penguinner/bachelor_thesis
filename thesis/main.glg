@@ -3,8 +3,12 @@ Scanning style file ./main.ist...........................done (27 attributes red
 Scanning input file main.glo...
 !! Input index error (file = main.glo, line = 1):
    -- Illegal page number  or page_precedence rnaRA.
-.done (18 entries accepted, 1 rejected).
-Sorting entries....done (78 comparisons).
-Generating output file main.gls....done (22 lines written, 0 warnings).
+!! Input index error (file = main.glo, line = 2):
+   -- Illegal page number  or page_precedence rnaRA.
+!! Input index error (file = main.glo, line = 3):
+   -- Illegal page number  or page_precedence rnaRA.
+.done (29 entries accepted, 3 rejected).
+Sorting entries....done (142 comparisons).
+Generating output file main.gls....done (32 lines written, 0 warnings).
 Output written in main.gls.
 Transcript written in main.glg.

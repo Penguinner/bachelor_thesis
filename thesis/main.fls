@@ -637,6 +637,11 @@ OUTPUT sections/results.aux
 INPUT ./sections/results.tex
 INPUT ./sections/results.tex
 INPUT sections/results.tex
+INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/psnfss/ts1phv.fd
+INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/psnfss/ts1phv.fd
+INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/psnfss/ts1phv.fd
+INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/tfm/adobe/helvetic/phvr8c.tfm
+INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/vf/adobe/helvetic/phvr8c.vf
 INPUT ./sections/discussion.tex
 INPUT ./sections/discussion.tex
 OUTPUT sections/discussion.aux
@@ -656,9 +661,6 @@ INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-fin
 INPUT ./assets/corporate_design_colors.py
 INPUT ./assets/corporate_design_colors.py
 INPUT assets/corporate_design_colors.py
-INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/psnfss/ts1phv.fd
-INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/psnfss/ts1phv.fd
-INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/psnfss/ts1phv.fd
 INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/tfm/adobe/helvetic/phvb8c.tfm
 INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/vf/adobe/helvetic/phvro8t.vf
 INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/tfm/adobe/helvetic/phvro8r.tfm
