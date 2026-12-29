@@ -38,4 +38,4 @@ ENV RUST_BACKTRACE=1
 ENV PGPASSFILE="/usr/src/bachelor_thesis/.pgpass"
 
 #CMD ["bachelor_thesis", "-h"]
-CMD ["bachelor_thesis", "--osm-planet", "--dblp", "-q", "-p", "-d", "--hot", "-i 50"]
+CMD ["bachelor_thesis", "--osm-planet", "--dblp", "-q", "-p", "-d", "--hot", "-i=50"]
