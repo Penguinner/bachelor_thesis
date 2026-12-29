@@ -56,10 +56,10 @@ pub fn create_plots(benchmarks: Vec<(Test, Vec<TestResult>, Vec<TestResult>)>) {
             (data.dataset.clone(), data.hot, group)
         })
         .iter()
-        .for_each(|((dataset, hot, _), data)| {
+        .for_each(|((dataset, hot, group), data)| {
             let query_range = query_range(data).unwrap();
-            let filename = file_name(dataset, &query_range, *hot);
-            let caption = caption(dataset, &query_range, *hot);
+            let filename = file_name(dataset, &query_range, *hot, *group == 0);
+            let caption = caption(dataset, &query_range, *hot, *group == 0);
             let render_data = RenderData::new(data).unwrap();
             create_plot(filename, caption, render_data);
         });
@@ -195,14 +195,23 @@ fn query_range(data: &[BoxPlotData]) -> Result<String, Box<dyn Error>> {
     Ok(query_range)
 }
 
-fn file_name(dataset: &String, query_range: &String, hot: bool) -> String {
+fn file_name(dataset: &String, query_range: &String, hot: bool, macro_query: bool) -> String {
     let suffix = if hot { "hot" } else { "cold" };
-    format!("/extern/results/plots/{dataset}_{query_range}.{suffix}.svg")
+    if macro_query {
+        format!("/extern/results/plots/{dataset}_macro.{suffix}.svg")
+    } else {
+        format!("/extern/results/plots/{dataset}_{query_range}.{suffix}.svg")
+    }
 }
 
-fn caption(dataset: &String, query_range: &String, hot: bool) -> String {
+fn caption(dataset: &String, query_range: &String, hot: bool, macro_query: bool) -> String {
     let kind = if hot { "Hot" } else { "Cold" };
-    format!("{kind} run of {dataset} Queries: {query_range}")
+    if macro_query {
+        format!("{kind} run of {dataset} Queries: Macro")
+    } else {
+        format!("{kind} run of {dataset} Queries: {query_range}")
+    }
+    
 }
 
 #[derive(Clone)]
@@ -354,26 +363,46 @@ mod tests {
     #[test]
     fn test_file_name() {
         assert_eq!(
-            file_name(&"Test".to_string(), &"1-8".to_string(), true),
+            file_name(&"Test".to_string(), &"1-8".to_string(), true, false),
             String::from("/extern/results/plots/Test_1-8.hot.svg")
         );
 
         assert_eq!(
-            file_name(&"Test".to_string(), &"1-8".to_string(), false),
+            file_name(&"Test".to_string(), &"1-8".to_string(), false, false),
             String::from("/extern/results/plots/Test_1-8.cold.svg")
+        );
+
+        assert_eq!(
+            file_name(&"Test".to_string(), &"1-8".to_string(), true, true),
+            String::from("/extern/results/plots/Test_macro.hot.svg")
+        );
+
+        assert_eq!(
+            file_name(&"Test".to_string(), &"1-8".to_string(), false, true),
+            String::from("/extern/results/plots/Test_macro.cold.svg")
         );
     }
 
     #[test]
     fn test_caption() {
         assert_eq!(
-            caption(&"Test".to_string(), &"1-8".to_string(), true),
+            caption(&"Test".to_string(), &"1-8".to_string(), true, false),
             String::from("Hot run of Test Queries: 1-8")
         );
 
         assert_eq!(
-            caption(&"Test".to_string(), &"1-8".to_string(), false),
+            caption(&"Test".to_string(), &"1-8".to_string(), false, false),
             String::from("Cold run of Test Queries: 1-8")
+        );
+
+        assert_eq!(
+            caption(&"Test".to_string(), &"1-8".to_string(), true, true),
+            String::from("Hot run of Test Queries: Macro")
+        );
+
+        assert_eq!(
+            caption(&"Test".to_string(), &"1-8".to_string(), false, true),
+            String::from("Cold run of Test Queries: Macro")
         );
     }
 
@@ -419,7 +448,7 @@ mod tests {
 
         let query_range = query_range(&data).unwrap();
         let render_data = RenderData::new(&data).unwrap();
-        let caption = caption(&String::from("Test Set"), &query_range, true);
+        let caption = caption(&String::from("Test Set"), &query_range, true, false);
 
         create_plot(filename, caption, render_data);
         let _ = dir.keep();
