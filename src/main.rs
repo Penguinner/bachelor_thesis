@@ -91,7 +91,6 @@ fn main() {
     let tests: Vec<Test> = iproduct!(dbs, datasets)
         .map(|(db, dataset)| Test { db, dataset })
         .sorted()
-        .rev()
         .collect();
 
     info!(
