@@ -65,29 +65,6 @@ SELECT (Count(*) as ?count) WHERE {
 }
 
 "
-Restaurants around Point	SELECT osm_id FROM planet_osm_point WHERE amenity='restaurant' AND ST_DistanceSphere(ST_GeomFromEWKT('SRID=4326;POINT (7.426758 46.944637)'), way) < 1000 UNION SELECT osm_id FROM planet_osm_polygon WHERE amenity='restaurant' AND ST_DistanceSphere(ST_GeomFromEWKT('SRID=4326;POINT (7.426758 46.944637)'), way) < 1000;	"SELECT osm_id FROM planet_osm_point WHERE tags['amenity']='restaurant' AND ST_Distance_Sphere(ST_GeomFromText('POINT (7.426758 46.944637)'), geometry) < 1000 UNION SELECT osm_id FROM planet_osm_polygon WHERE tags['amenity']='restaurant' AND ST_Distance_Sphere(ST_GeomFromText('POINT (7.426758 46.944637)'), ST_Centroid(geometry)) < 1000;
-"	"PREFIX geo: <http://www.opengis.net/ont/geosparql#>
-PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
-PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
-SELECT ?s WHERE {
-  ?s osmkey:amenity ""restaurant"" .
-  ?s geo:hasGeometry/geo:asWKT ?geometry .
-  FILTER (geof:metricDistance(""POINT (7.426758 46.944637)""^^geo:wktLiteral, ?geometry) < 1000) 
-}
-
-"
-Restaurants in Donut range around Point	SELECT osm_id FROM planet_osm_point WHERE amenity='restaurant' AND ST_DistanceSphere(ST_GeomFromEWKT('SRID=4326;POINT (7.426758 46.944637)'), way) < 1000 UNION SELECT osm_id FROM planet_osm_polygon WHERE amenity='restaurant' AND ST_DistanceSphere(ST_GeomFromEWKT('SRID=4326;POINT (7.426758 46.944637)'), way) < 15000 AND ST_DistanceSphere(ST_GeomFromEWKT('SRID=4326;POINT (7.426758 46.944637)'), way) > 5000;	"SELECT osm_id FROM planet_osm_point WHERE tags['amenity']='restaurant' AND ST_Distance_Sphere(ST_GeomFromText('POINT (7.426758 46.944637)'), geometry) < 15000 AND ST_Distance_Sphere(ST_GeomFromText('POINT (7.426758 46.944637)'), geometry) > 5000 UNION SELECT osm_id FROM planet_osm_polygon WHERE tags['amenity']='restaurant' AND ST_Distance_Sphere(ST_GeomFromText('POINT (7.426758 46.944637)'), ST_Centroid(geometry)) < 15000 AND ST_Distance_Sphere(ST_GeomFromText('POINT (7.426758 46.944637)'), ST_Centroid(geometry)) < 5000;
-"	"PREFIX geo: <http://www.opengis.net/ont/geosparql#>
-PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
-PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
-SELECT ?s WHERE {
-  ?s osmkey:amenity ""restaurant"" .
-  ?s geo:hasGeometry/geo:asWKT ?geometry .
-  FILTER (geof:metricDistance(""POINT (7.426758 46.944637)""^^geo:wktLiteral, ?geometry) > 5000)
-  FILTER (geof:metricDistance(""POINT (7.426758 46.944637)""^^geo:wktLiteral, ?geometry) < 15000)
-}
-
-"
 1000 closes Restaurants order by distance around Point	SELECT osm_id FROM ( SELECT osm_id, way, ST_DistanceSphere(ST_GeomFromEWKT('SRID=4326;POINT (7.426758 46.944637)'), way) AS distance FROM planet_osm_point WHERE amenity='restaurant' UNION SELECT osm_id, way, ST_DistanceSphere(ST_GeomFromEWKT('SRID=4326;POINT (7.426758 46.944637)'), way) AS distance FROM planet_osm_polygon WHERE amenity='restaurant' ) AS subquery ORDER BY distance LIMIT 1000;	"SELECT osm_id FROM ( SELECT osm_id, geometry, ST_Distance_Sphere(ST_GeomFromText('POINT (7.426758 46.944637)'), geometry) AS distance FROM planet_osm_point WHERE tags['amenity']='restaurant' UNION SELECT osm_id, geometry, ST_Distance_Sphere(ST_GeomFromText('POINT (7.426758 46.944637)'), ST_Centroid(geometry)) AS distance FROM planet_osm_polygon WHERE tags['amenity']='restaurant' ) AS subquery ORDER BY distance LIMIT 1000;
 "	"PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
@@ -101,22 +78,9 @@ ORDER BY ?distance
 LIMIT 1000
 
 "
-Railway ordered by length	SELECT osm_id, ST_Length(way, true) AS length FROM planet_osm_line WHERE railway IS NOT NULL ORDER BY length DESC;	SELECT osm_id, ST_Length_Spheroid(geometry) AS length FROM planet_osm_line WHERE tags['railway'] IS NOT NULL ORDER BY length DESC;	"PREFIX geo: <http://www.opengis.net/ont/geosparql#>
-PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
-PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
-SELECT ?s WHERE {
-?s osmkey:railway ""rail"" .
-  ?s geo:hasGeometry/geo:asWKT ?geometry .
-  BIND(geof:metricLength(?geometry) as ?length)
-}
-ORDER BY DESC(?length)"
-Countries ordered by area	SELECT osm_id, ST_Area(way::geography) /1000000.0 AS area FROM planet_osm_polygon WHERE admin_level = '2';	SELECT osm_id, ST_Area_Spheroid(geometry) /1000000.0 AS area FROM planet_osm_polygon WHERE tags['admin_level'] = 2 ORDER BY area;	"PREFIX geo: <http://www.opengis.net/ont/geosparql#>
-PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
-PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
-PREFIX unit: <http://qudt.org/vocab/unit/>
-SELECT ?s WHERE {
-?s osmkey:admin_level 2 .
-  ?s geo:hasGeometry/geo:asWKT ?geometry .
-  BIND(geof:area(?geometry, unit:KiloM2) as ?area)
-}
-ORDER BY DESC(?area)"
+Restaurants 50m away from a bus stop	WITH restaurants AS ( SELECT osm_id, way FROM planet_osm_point WHERE amenity = 'restaurant' UNION SELECT osm_id, ST_Centroid(way) AS way FROM planet_osm_polygon WHERE amenity = 'restaurant' ), stops AS ( SELECT osm_id, way FROM planet_osm_point WHERE public_transport = 'platform' UNION SELECT osm_id, ST_Centroid(way) AS way FROM planet_osm_line WHERE tpublic_transport = 'platform' UNION SELECT osm_id, ST_Centroid(way) AS way FROM planet_osm_polygon WHERE public_transport = 'platform') SELECT DISTINCT restaurants.osm_id, stops.osm_id, restaurants.way, stops.way FROM restaurants JOIN stops ON ST_DistanceSphere(restaurants.way, stops.way) <= 50;	WITH restaurants AS ( SELECT osm_id, geometry FROM planet_osm_point WHERE tags['amenity'] = 'restaurant' UNION SELECT osm_id, ST_Centroid(geometry) AS geometry FROM planet_osm_polygon WHERE tags['amenity'] = 'restaurant'), stops AS ( SELECT osm_id, geometry FROM planet_osm_point WHERE tags['public_transport'] = 'platform' UNION SELECT osm_id, ST_Centroid(geometry) AS geometry FROM planet_osm_line WHERE tags['public_transport'] = 'platform' UNION SELECT osm_id, ST_Centroid(geometry) AS geometry FROM planet_osm_polygon WHERE tags['public_transport'] = 'platform' ) SELECT DISTINCT restaurants.osm_id, stops.osm_id, restaurants.geometry, stops.geometry FROM restaurants JOIN stops ON ST_Distance_Sphere(restaurants.geometry, stops.geometry) <= 50;	"PREFIX osmrel: <https://www.openstreetmap.org/relation/>PREFIX geo: <http://www.opengis.net/ont/geosparql#>PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>PREFIX unit: <http://qudt.org/vocab/unit/>PREFIX geof: <http://www.opengis.net/def/function/geosparql/>SELECT DISTINCT ?restaurant ?stop ?restaurant_geom ?stop_geom WHERE {  ?restaurant osmkey:amenity ""restaurant"" ;              osmkey:name ?restaurant_name ;              geo:hasGeometry/geo:asWKT ?restaurant_geom .  ?stop osmkey:public_transport ""platform"" ;        geo:hasGeometry/geo:asWKT ?stop_geom ;        osmkey:name ?stop_name . FILTER (geof:distance(?restaurant_geom, ?stop_geom, unit:M) <= 50)}"
+All piers intersecting a lake with area greater than 1 million m2	WITH piers AS ( SELECT osm_id, way FROM planet_osm_point WHERE man_made = 'pier' UNION SELECT osm_id, way FROM planet_osm_line WHERE man_made = 'pier' UNION SELECT osm_id, way FROM planet_osm_polygon WHERE man_made = 'pier' ) SELECT l.osm_id, piers.osm_id, l.way, piers.way FROM planet_osm_polygon as l JOIN piers ON ST_Intersects(piers.way, l.way) WHERE l.water = 'lake' AND ST_Area(l.way::geography) >= 1000000;	WITH piers AS ( SELECT osm_id, geometry FROM planet_osm_point WHERE tags['man_made'] = 'pier' UNION SELECT osm_id, geometry FROM planet_osm_line WHERE tags['man_made'] = 'pier' UNION SELECT osm_id, geometry FROM planet_osm_polygon WHERE tags['man_made'] = 'pier' ) SELECT l.osm_id, piers.osm_id, l.geometry, piers.geometry FROM planet_osm_polygon as l JOIN piers ON ST_Intersects(piers.geometry, l.geometry) WHERE l.tags['water'] = 'lake' AND ST_Area_Spheroid(l.geometry) >= 1000000;	"PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>PREFIX geo: <http://www.opengis.net/ont/geosparql#>PREFIX geof: <http://www.opengis.net/def/function/geosparql/>PREFIX osm2rdf: <https://osm2rdf.cs.uni-freiburg.de/rdf#>SELECT ?lake ?pier ?lake_wkt ?pier_wkt WHERE {  ?lake osmkey:water ""lake"" ;        osm2rdf:area ?area ;        geo:hasGeometry/geo:asWKT ?lake_wkt .  FILTER (?area >= 1000000)  ?pier osmkey:man_made ""pier"" ;        geo:hasGeometry/geo:asWKT ?pier_wkt .  FILTER geof:sfIntersects(?lake_wkt, ?pier_wkt)}"
+All buildings under a powerline	SELECT b.osm_id, p.osm_id, b.way FROM planet_osm_polygon as b JOIN planet_osm_line as p ON ST_Intersects(b.way, p.way) AND p.power = 'line' WHERE b.building IS NOT NULL;	SELECT b.osm_id, p.osm_id, b.geometry FROM planet_osm_polygon as b JOIN planet_osm_line as p ON ST_Intersects(b.geometry, p.geometry) AND p.tags['power'] = 'line' WHERE b.tags['building'] IS NOT NULL;	"PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>PREFIX geo: <http://www.opengis.net/ont/geosparql#>PREFIX geof: <http://www.opengis.net/def/function/geosparql/>SELECT ?building ?powerline ?building_geometry WHERE {  ?building osmkey:building [] ;            geo:hasGeometry/geo:asWKT ?building_geometry .  ?powerline osmkey:power ""line"" ;             geo:hasGeometry/geo:asWKT ?powerline_geometry .  FILTER geof:sfIntersects(?building_geometry, ?powerline_geometry)}"
+All trees inside buildings	SELECT b.osm_id, p.osm_id, b.way FROM planet_osm_polygon as b JOIN planet_osm_point as t ON ST_Contains(b.way, t.way) AND t.natural = 'tree' WHERE b.building IS NOT NULL;	"SELECT b.osm_id, p.osm_id, b.geometry FROM planet_osm_polygon as b JOIN planet_osm_point as t ON ST_Contains(b.geometry, t.geometry) AND t.tags['natural'] = 'tree' WHERE b.tags['building'] IS NOT NULL;
+
+"	"PREFIX geo: <http://www.opengis.net/ont/geosparql#>PREFIX geof: <http://www.opengis.net/def/function/geosparql/>PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>SELECT ?tree ?building ?tree_geo ?building_geo WHERE {  ?building osmkey:building [] ;            geo:hasGeometry/geo:asWKT ?building_geo .  ?tree osmkey:natural ""tree"" ;        geo:hasGeometry/geo:asWKT ?tree_geo .  FILTER geof:sfContains(?building_geo, ?tree_geo)}"
