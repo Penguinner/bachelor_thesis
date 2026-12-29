@@ -24,6 +24,7 @@ pub fn create_plots(benchmarks: Vec<(Test, Vec<TestResult>, Vec<TestResult>)>) {
         .iter()
         .flat_map(|(t, r_cold, r_hot)| {
             // Map Test results into the BoxPlotData struct
+            let macro_queries = t.dataset.macro_queries();
             let db = t.db.name();
             let dataset = t.dataset.name();
             let mut data: Vec<BoxPlotData> = Vec::new();
@@ -31,6 +32,7 @@ pub fn create_plots(benchmarks: Vec<(Test, Vec<TestResult>, Vec<TestResult>)>) {
                 db: db.clone(),
                 dataset: dataset.clone(),
                 query_id: tr.id,
+                macro_query: macro_queries.contains(&tr.id),
                 hot: false,
                 data: tr.results.iter().map(|&v| v as f64).collect(),
             });
@@ -38,6 +40,7 @@ pub fn create_plots(benchmarks: Vec<(Test, Vec<TestResult>, Vec<TestResult>)>) {
                 db: db.clone(),
                 dataset: dataset.clone(),
                 query_id: tr.id,
+                macro_query: macro_queries.contains(&tr.id),
                 hot: true,
                 data: tr.results.iter().map(|&v| v as f64).collect(),
             });
@@ -48,7 +51,10 @@ pub fn create_plots(benchmarks: Vec<(Test, Vec<TestResult>, Vec<TestResult>)>) {
             data
         })
         // Group data by dataset and if its a hot or cold run and chunk the queries into 10 query chunks
-        .into_group_map_by(|data| (data.dataset.clone(), data.hot, data.query_id / 10))
+        .into_group_map_by(|data| {
+            let group: usize = if data.macro_query { 0 } else { data.query_id / 10 + 1};
+            (data.dataset.clone(), data.hot, group)
+        })
         .iter()
         .for_each(|((dataset, hot, _), data)| {
             let query_range = query_range(data).unwrap();
@@ -203,6 +209,7 @@ fn caption(dataset: &String, query_range: &String, hot: bool) -> String {
 struct BoxPlotData {
     dataset: String,
     hot: bool,
+    macro_query: bool,
     db: String,
     query_id: usize,
     data: Vec<f64>,
@@ -304,6 +311,7 @@ mod tests {
             dataset: "test".into(),
             hot: false,
             db: db.into(),
+            macro_query: false,
             query_id: id,
             data: values,
         }

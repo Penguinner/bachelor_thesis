@@ -338,6 +338,13 @@ impl Dataset {
         matches!(self, Self::OsmPlanet)
     }
 
+    pub fn macro_queries(&self) -> Vec<usize> {
+        match self {
+            Dataset::Dblp => vec![22, 23, 24, 25, 26],
+            Dataset::OsmPlanet => vec![33, 34, 35, 36, 37],
+        }
+    }
+
     /// Download and process the needed data for sql engines
     pub fn get_sql_dependencies(&self) {
         match self {
