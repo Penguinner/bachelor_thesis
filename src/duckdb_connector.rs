@@ -24,8 +24,9 @@ impl DuckDBConnection {
         info!("Creating DuckDB connection");
         dataset.get_sql_dependencies();
         // Create DuckDB database at db.duckdb
-        let mut config = Config::default();
-        config = config.max_memory("96GB").unwrap();
+        let config = Config::default()
+            .max_memory("96GB")?
+            .with("max_execution_time", "600000")?;
         let mut conn = DuckDBConnection {
             connection: Connection::open_with_flags("db.duckdb", config).unwrap(),
         };
@@ -177,14 +178,6 @@ impl DuckDBConnection {
             Ok(_) => {
                 // Get timing info from profiling
                 let duration = self.read_duration_from_profiling().unwrap();
-                // Count duration longer as 10 mins as a failure since duckdb doesn't implement timeout
-                if duration >= 600000 {
-                    info!(
-                        "Query: {0}\n Exceeded timeout of 10min with {duration}ms",
-                        query
-                    );
-                    return Err("Query took longer than 10 min".into());
-                }
                 let rows = stmt.row_count();
                 let columns = stmt.column_count();
                 info!(
