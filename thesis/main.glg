@@ -7,8 +7,8 @@ Scanning input file main.glo...
    -- Illegal page number  or page_precedence rnaRA.
 !! Input index error (file = main.glo, line = 3):
    -- Illegal page number  or page_precedence rnaRA.
-.done (40 entries accepted, 3 rejected).
-Sorting entries....done (216 comparisons).
-Generating output file main.gls....done (40 lines written, 0 warnings).
+.done (44 entries accepted, 3 rejected).
+Sorting entries....done (261 comparisons).
+Generating output file main.gls....done (39 lines written, 0 warnings).
 Output written in main.gls.
 Transcript written in main.glg.

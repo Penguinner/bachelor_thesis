@@ -6,6 +6,18 @@ Marcel~R. Ackermann, Hannah Bast, Benedikt~Maria Beckermann, Johannes Kalmbach, 
 \newblock {\em Transactions on Graph Data and Knowledge}, 2(2):3:1--3:23, 2024.
 \newblock URL: \url{https://drops.dagstuhl.de/entities/document/10.4230/TGDK.2.2.3}, \href {https://doi.org/10.4230/TGDK.2.2.3} {\path{doi:10.4230/TGDK.2.2.3}}.
 
+\bibitem{QLeverControl}
+Hannah Bast.
+\newblock Qlever command line tool.
+\newblock \url{https://github.com/qlever-dev/qlever-control}.
+\newblock Accessed: 2026-12-30.
+
+\bibitem{QLeverWikiPerf}
+Hannah Bast.
+\newblock Qlever performance evaluation and comparison to other sparql engines.
+\newblock \url{https://github.com/ad-freiburg/qlever/wiki/QLever-performance-evaluation-and-comparison-to-other-SPARQL-engines}.
+\newblock Accessed: 2026-12-30.
+
 \bibitem{HannahBast2021}
 Hannah Bast, Patrick Brosi, Johannes Kalmbach, and Axel Lehmann.
 \newblock An efficient {RDF} converter and {SPARQL} endpoint for the complete openstreetmap data.
@@ -18,10 +30,22 @@ Hannah Bast and Björn Buchhold.
 \newblock In {\em Proceedings of the 2017 ACM on Conference on Information and Knowledge Management}, CIKM ’17, page 647–656. ACM, Nov 2017.
 \newblock URL: \url{http://dx.doi.org/10.1145/3132847.3132921}, \href {https://doi.org/10.1145/3132847.3132921} {\path{doi:10.1145/3132847.3132921}}.
 
+\bibitem{HannahBast2025}
+Hannah Bast, Johannes Kalmbach, Robin Textor-Falconi, and Christoph Ullinger.
+\newblock {\em Sparqloscope: A Generic Benchmark for the Comprehensive and Concise Performance Evaluation of SPARQL Engines}, page 22–40.
+\newblock Springer Nature Switzerland, Oct 2025.
+\newblock URL: \url{http://dx.doi.org/10.1007/978-3-032-09530-5_2}, \href {https://doi.org/10.1007/978-3-032-09530-5_2} {\path{doi:10.1007/978-3-032-09530-5_2}}.
+
 \bibitem{PeterBoncz2005}
 Peter Boncz, Marcin Zukowski, and Niels Nes.
 \newblock Monetdb/x100: Hyper-pipelining query execution.
 \newblock In {\em Cidr}, volume~5, pages 225--237, 2005.
+
+\bibitem{PostGIS}
+PostGIS Project~Steering Committee et~al.
+\newblock Postgis, spatial and geographic objects for postgresql.
+\newblock \url{https://postgis.net/}.
+\newblock Accessed: 2026-12-30.
 
 \bibitem{DuckDbPyPI}
 Python~Software Foundation.

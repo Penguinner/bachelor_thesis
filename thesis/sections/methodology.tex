@@ -23,17 +23,24 @@ Finally we define which and how metrics are measured.
 \todo[inline]{Quick Description of QLever mentioning core features.}
 QLever\cite{HannahBast2017} is an open source graph database developed by the University of Freiburg.
 It implements the \gls{glos:rdf} and \gls{glos:sparql} standards, as well as some parts of the \gls{glos:ogc} GeoSPARQL standard. % Cite website / OGC standard ?
+\todo[inline]{Add more benchmarks to cite or remove}
+In benchmarks\cite{HannahBast2025}\cite{QLeverWikiPerf} QLever outperforms many other \gls{glos:sparql} engines.
 
-QLevers official site already provides us with multiple dataset to use, e.g., Wikidata, IMDb, UniProt and others.
+QLevers official site provides us with multiple dataset to use, e.g., Wikidata, IMDb, UniProt and others.
 DBLPs official \gls{glos:sparql} endpoint is also provided by QLever.\cite{MarcelRAckermann2024}
+
+QLever can be easily used with qlever-control\cite{QLeverControl}.
+With qlever-control we can use a QLeverfile to define our dataset, and the whole startup process.
+The repository also provides QLeverfiles for some datasets.
 
 \subsubsection{PostgreSQL}
 PostgreSQL\cite{PostgreSQL} is an open source \gls{glos:rdbms}.
 It is one of the most widely used databases in production.
 
 \todo[inline]{Quick Description of PostgreSQL. Reasoning for selection}
+We chose PostgreSQL for its feature completeness and being a representative for the industry standard \gls{glos:rdbms}.
 \paragraph{PostGIS}\todo[inline]{Quick Description of PostGIS in context of PostgreSQL}
-PostGIS is an open source extension for PostgreSQL that adds support for geographic objects.
+PostGIS\cite{PostGIS} is an open source extension for PostgreSQL that adds support for geographic objects.
 It follows the simple features for SQL specification from the \gls{glos:ogc}.\\
 
 We chose PostgreSQL/PostGIS to benchmark for being a representative of the current industry standard of \gls{glos:rdbms}.
@@ -55,16 +62,25 @@ We chose these datasets for their open accessibility, amount of datapoints and t
 \gls{glos:dblp} used as a representative for a conventional use-case of a database.
 And \gls{glos:osm} used as a representative for a spatial database, for example used in a \gls{glos:gis}.
 \subsubsection{\gls{glos:dblp}}
-\todo[inline]{insert citation for \gls{glos:dblp}}
 Originally created in 1993 by the Universität Trier, and since 2018 operated and developed by Schloss Dagstuhl - Leibniz-Zentrum für Informatik, 
 the DBLP Computer Science Bibliography(DBLP)\cite{MichaelLey2002} is a database providing access to bibliographic information about major computer science publications.
 The database encompasses 8.9 million publications with 4.2 million authors.
 The dataset is openly accessible as either a RDF-dump, containing 1.6 billion triples, or as a XML-dump.
 \paragraph{Insertion into QLever:}
-
+Since QLever is already the official \gls{glos:sparql} endpoint for \gls{glos:dblp} we can easily load the data into QLever.
+For this we can use the QLeverfile provided by the qlever-control repository.
+The QLeverfile provides us with all the operations needed to load and index the data.
+However we don't use qlever-control itself, since our benchmark runs inside a docker container, which results in unintended behavior.
+Instead we execute the commands provided by the QLeverfile and adjust them to our use case.
 \paragraph{Insertion into DuckDB and PostgreSQL:}
-
-\todo[inline]{Refrence dblp xml \autoref{dblp:XML}, and a UML diagramm \autoref{dblp:ER}}
+For DuckDB and PostgreSQL we don't have a structured dataset to load into them.
+We chose to parse the XML-dump provided by \gls{glos:dblp}, into a relational data model, as seen in \autoref{dblp:ER}.
+In \autoref{dblp:XML} we see an example of the XML-dump structure.
+The XML-dump writes publications as a tag with the name of its type.
+Publication tags contain additional infos like authors, title, publication year and others.
+Authors are written in a www tag with the attribute key equal to "homepage/*".
+We go over the whole XML-dump and convert them to several CSV files equal to the data model in \autoref{dblp:ER}.
+Finally we use the \lstinline[language=sql]|COPY| operator to insert them into the database.
 \begin{figure}
     \centering
     \includegraphics[width=\textwidth]{assets/ER_diagram_dblp.pdf}
