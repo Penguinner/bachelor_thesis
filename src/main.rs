@@ -349,7 +349,7 @@ impl Dataset {
     pub fn get_sql_dependencies(&self) {
         match self {
             // Download and Parse dblp data for sql use
-            Dataset::Dblp if !exists(format!("/extern/data/{PUBLICATION_FILE}")).unwrap() => {
+            Dataset::Dblp if !exists(PUBLICATION_FILE).unwrap() => {
                 let rt = Runtime::new().unwrap();
                 let handle = rt.handle();
 
