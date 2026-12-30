@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  21 DEC 2026 18:30
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  30 DEC 2026 15:11
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1017,12 +1017,12 @@ Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 \openout2 = `sections/cover.aux'.
 
  (./sections/cover.tex
-<cover/titlepage.pdf, id=141, 597.50829pt x 845.0471pt>
+<cover/titlepage.pdf, id=145, 597.50829pt x 845.0471pt>
 File: cover/titlepage.pdf Graphic file (type pdf)
 <use cover/titlepage.pdf>
 Package pdftex.def Info: cover/titlepage.pdf  used on input line 1.
 (pdftex.def)             Requested size: 597.50682pt x 845.04504pt.
-<cover/titlepage.pdf, id=143, page=1, 597.50829pt x 845.0471pt>
+<cover/titlepage.pdf, id=147, page=1, 597.50829pt x 845.0471pt>
 File: cover/titlepage.pdf Graphic file (type pdf)
 <use cover/titlepage.pdf, page 1>
 Package pdftex.def Info: cover/titlepage.pdf , page1 used on input line 1.
@@ -1126,7 +1126,7 @@ l.15 \include{sections/abstract}
 pdfTeX warning (ext4): destination with the same identifier (name{page.}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.41 ...line {section}{References}{V}{section*.47}
+l.42 ...line {section}{References}{V}{section*.45}
                                                   % [6
 
 
@@ -1165,7 +1165,7 @@ l.17 \include{sections/table_of_contents}
 \openout2 = `sections/methodology.aux'.
 
  (./sections/methodology.tex
-Underfull \hbox (badness 10000) in paragraph at lines 30--32
+Underfull \hbox (badness 10000) in paragraph at lines 36--38
 
  []
 
@@ -1176,38 +1176,28 @@ Underfull \hbox (badness 10000) in paragraph at lines 30--32
 ]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\gls' on input line 50.
+(hyperref)                removing `\gls' on input line 57.
 
 [5]
-<assets/ER_diagram_dblp.pdf, id=292, 811.11026pt x 348.34138pt>
+<assets/ER_diagram_dblp.pdf, id=312, 811.11026pt x 348.34138pt>
 File: assets/ER_diagram_dblp.pdf Graphic file (type pdf)
 <use assets/ER_diagram_dblp.pdf>
-Package pdftex.def Info: assets/ER_diagram_dblp.pdf  used on input line 63.
+Package pdftex.def Info: assets/ER_diagram_dblp.pdf  used on input line 70.
 (pdftex.def)             Requested size: 455.24411pt x 195.511pt.
  (/nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 ) (/nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/listings/lstmisc.sty
 File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
 )
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 77.
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 84.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- (./assets/dblp_example.xml) [6{/nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/enc/dvips/cm-super/cm-super-t1.enc} <./assets/ER_diagram_dblp.pdf>]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\gls' on input line 96.
-
-(/nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/listings/lstlang1.sty
+ (./assets/dblp_example.xml) [6{/nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/enc/dvips/cm-super/cm-super-t1.enc} <./assets/ER_diagram_dblp.pdf>] (/nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
-Underfull \hbox (badness 10000) in paragraph at lines 97--106
-
- []
-
-(./assets/macro_dblp_postgres.sql
-LaTeX Font Info:    Trying to load font information for TS1+phv on input line 4.
+LaTeX Font Info:    Trying to load font information for TS1+phv on input line 98.
  (/nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/psnfss/ts1phv.fd
 File: ts1phv.fd 2020/03/25 scalable font definitions for TS1/phv.
 )
@@ -1215,7 +1205,17 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `phv' (encoding: TS1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-) (./assets/macro_dblp_duckdb.sql) (/nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/listings/lstlang1.sty
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\gls' on input line 100.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 101--110
+
+ []
+
+(./assets/macro_dblp_postgres.sql) (./assets/macro_dblp_duckdb.sql) (/nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 ) (/nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/listings/lstlang2.sty
 File: lstlang2.sty 2025/11/14 1.11b listings language file
@@ -1224,19 +1224,19 @@ File: lstlang3.sty 2025/11/14 1.11b listings language file
 ) (./assets/macro_dblp_qlever.sparql)
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\gls' on input line 140.
+(hyperref)                removing `\gls' on input line 143.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 141--153
+Underfull \hbox (badness 10000) in paragraph at lines 144--156
 
  []
 
 
-Underfull \hbox (badness 1072) in paragraph at lines 141--153
+Underfull \hbox (badness 1072) in paragraph at lines 144--156
 \T1/phv/m/n/12 (+20) In the macro-benchmark part we use dis-tance, length and area func-tions to
  []
 
-[7] [8] (./assets/de9im_example_postgre.sql) (./assets/de9im_example_duckdb.sql) (./assets/de9im_example_qlever.sparql)) [9] [10]
+[7] [8] (./assets/de9im_example_postgre.sql) (./assets/de9im_example_duckdb.sql) (./assets/de9im_example_qlever.sparql) [9]) [10]
 \openout2 = `sections/results.aux'.
 
  (./sections/results.tex) [11
@@ -1314,14 +1314,14 @@ File: lstlang1.sty 2025/11/14 1.11b listings language file
 ]
 \openout2 = `sections/references.aux'.
 
- (./sections/references.tex (./main.bbl)) [5
+ (./sections/references.tex (./main.bbl [5
 
 
 
-]
+])) [6]
 \openout2 = `sections/appendix.aux'.
 
- (./sections/appendix.tex) [6
+ (./sections/appendix.tex) [7
 
 
 
@@ -1335,21 +1335,21 @@ L3 programming layer <2026-01-19>
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 793BC4B5F50DC95351BA422D2D19C9E1;4289.
+(rerunfilecheck)             Checksum: DF1C3379D9D51E3CF27A7689D71E0BDA;4441.
  ) 
 Here is how much of TeX's memory you used:
- 46047 strings out of 467533
- 989911 string characters out of 5392394
- 2011562 words of memory out of 5000000
- 73677 multiletter control sequences out of 15000+600000
- 667264 words of font info for 186 fonts, out of 8000000 for 9000
+ 46084 strings out of 467533
+ 990339 string characters out of 5392394
+ 2011776 words of memory out of 5000000
+ 73684 multiletter control sequences out of 15000+600000
+ 668390 words of font info for 201 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  104i,17n,111p,2627b,2820s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/type1/public/amsfonts/cm/cmr12.pfb></nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/type1/public/amsfonts/cm/cmr8.pfb></nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/type1/public/cm-super/sftt0800.pfb></nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/type1/public/cm-super/sftt1200.pfb></nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/type1/urw/helvetic/uhvb8a.pfb></nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/type1/urw/helvetic/uhvr8a.pfb></nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/type1/urw/helvetic/uhvro8a.pfb>
-Output written on main.pdf (29 pages, 562244 bytes).
+Output written on main.pdf (30 pages, 570095 bytes).
 PDF statistics:
- 763 PDF objects out of 1000 (max. 8388607)
- 687 compressed objects within 7 object streams
- 270 named destinations out of 1000 (max. 500000)
- 50481 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 810 PDF objects out of 1000 (max. 8388607)
+ 732 compressed objects within 8 object streams
+ 277 named destinations out of 1000 (max. 500000)
+ 50489 words of extra memory for PDF output out of 51595 (max. 10000000)
 

@@ -1,10 +1,22 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
+
+\bibitem{MarcelRAckermann2024}
+Marcel~R. Ackermann, Hannah Bast, Benedikt~Maria Beckermann, Johannes Kalmbach, Patrick Neises, and Stefan Ollinger.
+\newblock {The dblp Knowledge Graph and SPARQL Endpoint}.
+\newblock {\em Transactions on Graph Data and Knowledge}, 2(2):3:1--3:23, 2024.
+\newblock URL: \url{https://drops.dagstuhl.de/entities/document/10.4230/TGDK.2.2.3}, \href {https://doi.org/10.4230/TGDK.2.2.3} {\path{doi:10.4230/TGDK.2.2.3}}.
 
 \bibitem{HannahBast2021}
 Hannah Bast, Patrick Brosi, Johannes Kalmbach, and Axel Lehmann.
 \newblock An efficient {RDF} converter and {SPARQL} endpoint for the complete openstreetmap data.
 \newblock In Xiaofeng Meng, Fusheng Wang, Chang{-}Tien Lu, Yan Huang, Shashi Shekhar, and Xing Xie, editors, {\em {SIGSPATIAL} '21: 29th International Conference on Advances in Geographic Information Systems, Virtual Event / Beijing, China, November 2-5, 2021}, pages 536--539. {ACM}, 2021.
 \newblock \href {https://doi.org/10.1145/3474717.3484256} {\path{doi:10.1145/3474717.3484256}}.
+
+\bibitem{HannahBast2017}
+Hannah Bast and Björn Buchhold.
+\newblock Qlever: A query engine for efficient sparql+text search.
+\newblock In {\em Proceedings of the 2017 ACM on Conference on Information and Knowledge Management}, CIKM ’17, page 647–656. ACM, Nov 2017.
+\newblock URL: \url{http://dx.doi.org/10.1145/3132847.3132921}, \href {https://doi.org/10.1145/3132847.3132921} {\path{doi:10.1145/3132847.3132921}}.
 
 \bibitem{PeterBoncz2005}
 Peter Boncz, Marcin Zukowski, and Niels Nes.
@@ -16,6 +28,24 @@ Python~Software Foundation.
 \newblock Duckdb pypi stats.
 \newblock \url{https://pypistats.org/packages/duckdb}.
 \newblock Accessed: 2026-12-21.
+
+\bibitem{PostgreSQL}
+PostgreSQL Global~Development Group.
+\newblock Postgresql.
+\newblock \url{https://www.postgresql.org/}.
+\newblock Accessed: 2026-12-30.
+
+\bibitem{MichaelLey2002}
+Michael Ley.
+\newblock {\em The DBLP Computer Science Bibliography: Evolution, Research Issues, Perspectives}, page 1–10.
+\newblock Springer Berlin Heidelberg, 2002.
+\newblock URL: \url{http://dx.doi.org/10.1007/3-540-45735-6_1}, \href {https://doi.org/10.1007/3-540-45735-6_1} {\path{doi:10.1007/3-540-45735-6_1}}.
+
+\bibitem{MarkRaasveldt2018}
+Mark Raasveldt, Pedro Holanda, Tim Gubner, and Hannes Mühleisen.
+\newblock Fair benchmarking considered difficult: Common pitfalls in database performance testing.
+\newblock In {\em Proceedings of the Workshop on Testing Database Systems}, SIGMOD/PODS ’18, page 1–6. ACM, June 2018.
+\newblock URL: \url{http://dx.doi.org/10.1145/3209950.3209955}, \href {https://doi.org/10.1145/3209950.3209955} {\path{doi:10.1145/3209950.3209955}}.
 
 \bibitem{MarkRaasveldt2019}
 Mark Raasveldt and Hannes Mühleisen.

@@ -634,13 +634,14 @@ INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-fin
 INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/listings/lstlang1.sty
 INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/listings/lstlang1.sty
 INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/listings/lstlang1.sty
+INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/psnfss/ts1phv.fd
+INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/psnfss/ts1phv.fd
+INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/psnfss/ts1phv.fd
+INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/tfm/adobe/helvetic/phvr8c.tfm
 INPUT ./assets/macro_dblp_postgres.sql
 INPUT ./assets/macro_dblp_postgres.sql
 INPUT assets/macro_dblp_postgres.sql
 INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/tfm/adobe/helvetic/phvb8t.tfm
-INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/psnfss/ts1phv.fd
-INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/psnfss/ts1phv.fd
-INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/tex/latex/psnfss/ts1phv.fd
 INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/tfm/adobe/helvetic/phvr8c.tfm
 INPUT ./assets/macro_dblp_duckdb.sql
 INPUT ./assets/macro_dblp_duckdb.sql
@@ -657,6 +658,7 @@ INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-fin
 INPUT ./assets/macro_dblp_qlever.sparql
 INPUT ./assets/macro_dblp_qlever.sparql
 INPUT assets/macro_dblp_qlever.sparql
+INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/vf/adobe/helvetic/phvr8c.vf
 INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/vf/adobe/helvetic/phvb8t.vf
 INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/tfm/adobe/helvetic/phvb8r.tfm
 INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/vf/adobe/helvetic/phvr8c.vf
@@ -675,8 +677,6 @@ OUTPUT sections/results.aux
 INPUT ./sections/results.tex
 INPUT ./sections/results.tex
 INPUT sections/results.tex
-INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/tfm/adobe/helvetic/phvr8c.tfm
-INPUT /nix/store/v2x34grsqhf8k724590b1aaiwp5zlk5f-texlive-combined-full-2025-final-texmfdist/fonts/vf/adobe/helvetic/phvr8c.vf
 INPUT ./sections/discussion.tex
 INPUT ./sections/discussion.tex
 OUTPUT sections/discussion.aux

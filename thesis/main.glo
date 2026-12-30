@@ -1,8 +1,12 @@
 \glossaryentry{DBLP?\glossentry{glos:dblp}|setentrycounter[]{page}"\glsnumberformat}{}
 \glossaryentry{DBLP?\glossentry{glos:dblp}|setentrycounter[]{page}"\glsnumberformat}{}
 \glossaryentry{OSM?\glossentry{glos:osm}|setentrycounter[]{page}"\glsnumberformat}{}
-\glossaryentry{RDBMS?\glossentry{glos:rdbms}|setentrycounter[]{page}"\glsnumberformat}{4}
+\glossaryentry{RDF?\glossentry{glos:rdf}|setentrycounter[]{page}"\glsnumberformat}{4}
+\glossaryentry{SPARQL?\glossentry{glos:sparql}|setentrycounter[]{page}"\glsnumberformat}{4}
 \glossaryentry{OGC?\glossentry{glos:ogc}|setentrycounter[]{page}"\glsnumberformat}{4}
+\glossaryentry{SPARQL?\glossentry{glos:sparql}|setentrycounter[]{page}"\glsnumberformat}{4}
+\glossaryentry{RDBMS?\glossentry{glos:rdbms}|setentrycounter[]{page}"\glsnumberformat}{4}
+\glossaryentry{OGC?\glossentry{glos:ogc}|setentrycounter[]{page}"\glsnumberformat}{5}
 \glossaryentry{RDBMS?\glossentry{glos:rdbms}|setentrycounter[]{page}"\glsnumberformat}{5}
 \glossaryentry{RDBMS?\glossentry{glos:rdbms}|setentrycounter[]{page}"\glsnumberformat}{5}
 \glossaryentry{OLAP?\glossentry{glos:olap}|setentrycounter[]{page}"\glsnumberformat}{5}

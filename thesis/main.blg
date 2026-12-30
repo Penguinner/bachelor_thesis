@@ -31,45 +31,45 @@ Reallocated singl_function (elt_size=4) to 100 items from 50.
 Database file #1: references/motivation.bib
 Database file #2: references/fundamentals.bib
 Warning--I didn't find a database entry for "latex-template"
-You've used 5 entries,
+You've used 10 entries,
             2943 wiz_defined-function locations,
-            703 strings with 6945 characters,
-and the built_in function-call counts, 3244 in all, are:
-= -- 364
-> -- 104
-< -- 5
-+ -- 38
-- -- 32
-* -- 160
-:= -- 430
-add.period$ -- 22
-call.type$ -- 5
-change.case$ -- 28
+            750 strings with 8364 characters,
+and the built_in function-call counts, 6150 in all, are:
+= -- 700
+> -- 193
+< -- 8
++ -- 72
+- -- 60
+* -- 313
+:= -- 801
+add.period$ -- 44
+call.type$ -- 10
+change.case$ -- 56
 chr.to.int$ -- 0
-cite$ -- 5
-duplicate$ -- 131
-empty$ -- 285
-format.name$ -- 32
-if$ -- 863
+cite$ -- 10
+duplicate$ -- 241
+empty$ -- 550
+format.name$ -- 60
+if$ -- 1647
 int.to.chr$ -- 0
-int.to.str$ -- 5
-missing$ -- 4
-newline$ -- 32
-num.names$ -- 12
-pop$ -- 68
+int.to.str$ -- 10
+missing$ -- 9
+newline$ -- 62
+num.names$ -- 22
+pop$ -- 138
 preamble$ -- 1
-purify$ -- 23
+purify$ -- 47
 quote$ -- 0
-skip$ -- 249
+skip$ -- 469
 stack$ -- 0
-substring$ -- 140
-swap$ -- 80
-text.length$ -- 11
+substring$ -- 242
+swap$ -- 138
+text.length$ -- 22
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 20
+type$ -- 38
 warning$ -- 0
-while$ -- 19
-width$ -- 6
-write$ -- 70
+while$ -- 34
+width$ -- 12
+write$ -- 141
 (There was 1 warning)
