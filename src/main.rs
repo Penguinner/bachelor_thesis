@@ -12,6 +12,7 @@ use ftail::Ftail;
 use futures::TryStreamExt;
 use itertools::{Itertools, iproduct};
 use log::{error, info, warn};
+use rand::seq::IndexedRandom;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::error::Error;
@@ -474,7 +475,7 @@ impl PartialOrd for Database {
 }
 
 /// Defines structure of query file, in tsv format, to be read.
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Clone)]
 pub struct TSVRecord {
     postgresql: String,
     #[cfg(feature = "duckdb")]
@@ -685,9 +686,10 @@ fn run_test(
 
     if hotrun {
         // Warm up the database
+        let micro_queries: Vec<TSVRecord> = queries[..queries.len()-5].to_vec();
         info!("Starting warmup");
         for _ in 0..5 {
-            for record in queries.iter() {
+            for record in micro_queries.iter() {
                 let _ = connection.run_test_query(record);
             }
         }
