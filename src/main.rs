@@ -703,16 +703,16 @@ fn run_test(
                 connection.cooldown();
                 clear_cache().unwrap();
             }
-            info!("Running query {id} iteration: {iter}");
+            info!("Running query {id} hot:{hotrun} iteration: {iter}");
             let result = connection.run_test_query(record);
             match result {
                 Ok(time) => {
                     results[id].add_time(time);
-                    info!("Finished query {id} iteration: {iter} with {time}ms");
+                    info!("Finished query {id} hot:{hotrun} iteration: {iter} with {time}ms");
                 }
                 Err(e) => {
                     results[id].inc_failures();
-                    info!("Finished query {id} iteration: {iter} with failure {e}");
+                    info!("Finished query {id} hot:{hotrun} iteration: {iter} with failure {e}");
                 }
             }
         }
