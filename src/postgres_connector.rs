@@ -16,7 +16,7 @@ use postgres::{Client, NoTls};
 use regex::Regex;
 use std::collections::HashMap;
 use std::error::Error;
-use std::fs::{File, create_dir_all, remove_dir};
+use std::fs::{File, create_dir_all, remove_dir_all};
 use std::io::{BufRead, BufReader, Read, Write};
 use std::process::Command;
 use std::sync::OnceLock;
@@ -414,7 +414,7 @@ impl PostgresConnection {
                 .unwrap();
         });
         // Remove mounted files from host
-        remove_dir(format!("/extern/data/{}-postgresql", self.dataset.name()))?;
+        remove_dir_all(format!("/extern/data/{}-postgresql", self.dataset.name()))?;
         Ok(())
     }
 }
