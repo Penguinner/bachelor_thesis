@@ -17,7 +17,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::error::Error;
 use std::fs::{File, create_dir_all, exists, remove_dir_all, remove_file};
-use std::io::Write;
+use std::io::{BufWriter, Read, Write};
 use std::ops::Div;
 use std::path::Path;
 use std::process::Command;
@@ -370,9 +370,20 @@ impl Dataset {
                     .timeout(None)
                     .build()
                     .unwrap();
-                let response = client.get(url).send().unwrap();
-                let mut file = File::create("/extern/data/planet-latest.osm.pbf").unwrap();
-                file.write_all(&response.bytes().unwrap()).unwrap();
+                let mut response = client.get(url).send().unwrap();
+                let file = File::create("/extern/data/planet-latest.osm.pbf").unwrap();
+                let mut writer = BufWriter::with_capacity(64 * 1024, file);
+                
+                let mut buffer = [0u8; 64 * 1024];
+                loop {
+                    let n = response.read(&mut buffer).unwrap();
+                    if n == 0 {
+                        break;
+                    }
+                    writer.write_all(&buffer[..n]).unwrap();
+                }
+
+                writer.flush().unwrap();
             }
             _ => {}
         }
