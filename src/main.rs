@@ -367,7 +367,7 @@ impl Dataset {
                 let url = "https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf";
                 info!("Downloading OSM data {url}");
                 let client = reqwest::blocking::Client::builder()
-                    .timeout(Duration::from_secs(900))
+                    .timeout(None)
                     .build()
                     .unwrap();
                 let response = client.get(url).send().unwrap();
