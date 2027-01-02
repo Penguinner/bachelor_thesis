@@ -19,7 +19,6 @@ plotters = { version = "0.3.7", features = ["boxplot", "svg_backend"] }
 plotters-statistical = "0.2.0"
 postgres = "0.19.15"
 quick-xml = { version = "0.42.0", features = ["escape-html"] }
-rand = "0.10.5"
 regex = "1.13.2"
 reqwest = { version = "0.13.5", features = ["json", "stream", "blocking"] }
 ripget = "0.3.0"
@@ -34,3 +33,4 @@ duckdb = ["dep:duckdb"]
 
 [dev-dependencies]
 tempfile = "3.27.0"
+rand = "0.10.5"

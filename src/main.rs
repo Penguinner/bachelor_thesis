@@ -9,24 +9,20 @@ use async_compression::tokio::bufread::GzipDecoder;
 use clap::{Arg, ArgAction, ArgGroup, command, value_parser};
 use csv::ReaderBuilder;
 use ftail::Ftail;
-use futures::TryStreamExt;
 use itertools::{Itertools, iproduct};
-use log::{error, info, warn};
-use rand::seq::IndexedRandom;
+use log::{error, info};
 use ripget::{WindowedDownloadOptions, download_url, download_url_windowed};
 use serde::{Deserialize, Serialize};
 use tokio::io::BufReader;
 use std::collections::HashMap;
 use std::error::Error;
 use std::fs::{File, create_dir_all, exists, remove_dir_all, remove_file};
-use std::io::{BufWriter, Read, Write};
 use std::ops::Div;
 use std::path::Path;
 use std::process::Command;
-use std::time::{Duration, Instant};
-use std::{matches, panic, unreachable, vec};
+use std::time::Instant;
+use std::{matches, panic, vec};
 use tokio::runtime::Runtime;
-use tokio_util::io::StreamReader;
 
 #[cfg(feature = "duckdb")]
 mod duckdb_connector;

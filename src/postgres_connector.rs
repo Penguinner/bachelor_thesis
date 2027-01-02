@@ -378,7 +378,11 @@ impl PostgresConnection {
                 Ok(duration)
             }
             Err(e) => {
-                info!("Query: {0} failed\n{1}", query, e);
+                if let Some(db_error) = e.as_db_error() {
+                    info!("Query: {0} failed\n{1}", query, db_error.message());
+                } else {
+                    info!("Query: {0} failed\n{1}", query, e);
+                }
                 Err(e.into())
             }
         };
