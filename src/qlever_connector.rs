@@ -45,8 +45,11 @@ impl QLeverConnection {
         QLeverConnection::get_data(&qlever_file);
         info!("Finished Fetching Data");
         // Start Indexing
+        info!("Starting Qlever preprocessing");
+        let pre_insert = Instant::now();
         QLeverConnection::index(&qlever_file);
-        info!("Finished Indexing");
+        let duration = Instant::now() - pre_insert;
+        info!("Finished Qlever preprocessing with duration: {duration:?}");
         let conn = QLeverConnection::start(&qlever_file);
         info!("Finished startup");
         Ok(conn)

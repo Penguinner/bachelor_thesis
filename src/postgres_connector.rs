@@ -175,6 +175,8 @@ impl PostgresConnection {
             log_rx,
         };
         // Additional initialization depending on dataset
+        info!("Starting Postgres preprocessing");
+        let pre_insert = Instant::now();
         match dataset {
             Dataset::Dblp => {
                 conn.create_tables_dblp();
@@ -185,6 +187,8 @@ impl PostgresConnection {
                 conn.insert_osm_data();
             }
         }
+        let duration = Instant::now() - pre_insert;
+        info!("Finished Postgres preprocessing with duration: {duration:?}");
         info!("Finished creating Postgres client");
         Ok(conn)
     }

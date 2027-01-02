@@ -10,6 +10,7 @@ use std::fs;
 use std::fs::File;
 use std::io::Read;
 use std::ops::Mul;
+use std::time::Instant;
 
 use crate::Dataset;
 
@@ -31,6 +32,8 @@ impl DuckDBConnection {
             connection: Connection::open_with_flags("db.duckdb", config).unwrap(),
         };
         // Additional initialization depending on dataset
+        info!("Starting DuckDB preprocessing");
+        let pre_insert = Instant::now();
         match dataset {
             Dataset::Dblp => {
                 conn.create_tables_dblp();
@@ -41,7 +44,8 @@ impl DuckDBConnection {
                 conn.load_osm_planet_data();
             }
         }
-
+        let duration = Instant::now() - pre_insert;
+        info!("Finished DuckDB preprocessing with duration: {duration:?}");
         // Activate Profiling for query timing
         conn.activate_profiling();
         Ok(conn)
