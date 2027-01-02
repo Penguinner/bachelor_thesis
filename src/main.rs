@@ -13,7 +13,9 @@ use futures::TryStreamExt;
 use itertools::{Itertools, iproduct};
 use log::{error, info, warn};
 use rand::seq::IndexedRandom;
+use ripget::{WindowedDownloadOptions, download_url, download_url_windowed};
 use serde::{Deserialize, Serialize};
+use tokio::io::BufReader;
 use std::collections::HashMap;
 use std::error::Error;
 use std::fs::{File, create_dir_all, exists, remove_dir_all, remove_file};
@@ -364,26 +366,12 @@ impl Dataset {
             }
             // Download osm-planet data
             Dataset::OsmPlanet if !exists("/extern/data/planet-latest.osm.pbf").unwrap() => {
-                let url = "https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf";
-                info!("Downloading OSM data {url}");
-                let client = reqwest::blocking::Client::builder()
-                    .timeout(None)
-                    .build()
-                    .unwrap();
-                let mut response = client.get(url).send().unwrap();
-                let file = File::create("/extern/data/planet-latest.osm.pbf").unwrap();
-                let mut writer = BufWriter::with_capacity(64 * 1024, file);
-                
-                let mut buffer = [0u8; 64 * 1024];
-                loop {
-                    let n = response.read(&mut buffer).unwrap();
-                    if n == 0 {
-                        break;
-                    }
-                    writer.write_all(&buffer[..n]).unwrap();
-                }
+                let rt = Runtime::new().unwrap();
+                let handle = rt.handle();
 
-                writer.flush().unwrap();
+                handle
+                    .block_on(download_osm())
+                    .unwrap();
             }
             _ => {}
         }
@@ -795,44 +783,23 @@ fn clean_up() {
 /// Downloads the xml GZIP archive for the dblp dataset.
 async fn download_dblp_data(filename: String) -> Result<(), Box<dyn Error>> {
     let url = "https://dblp.org/xml/dblp.xml.gz";
+    let options = WindowedDownloadOptions::new(10*1024*1024);
+    
+    let stream = download_url_windowed(url, options).await?;
+    let reader = BufReader::new(stream);
+    let mut decoder = GzipDecoder::new(reader);
 
-    let client = reqwest::Client::new();
-    const MAX_RETRIES: u32 = 10;
-    info!("Starting DBLP xml download");
-    for attempt in 0..=MAX_RETRIES {
-        match download_attempt(&client, url, &filename).await {
-            Ok(()) => return Ok(()),
-            Err(e) if attempt < MAX_RETRIES => {
-                let backoff = Duration::from_secs(2u64.pow(attempt));
-                warn!(
-                    "Download failed (attempt {}), retrying in {:?}: {}",
-                    attempt + 1,
-                    backoff,
-                    e
-                );
-                tokio::time::sleep(backoff).await;
-            }
-            Err(e) => return Err(e),
-        }
-    }
-    unreachable!()
+    let mut out = tokio::fs::File::create(filename).await?;
+    tokio::io::copy(&mut decoder, &mut out).await?;
+    info!("Download successful");
+    Ok(())
 }
 
-async fn download_attempt(
-    client: &reqwest::Client,
-    url: &str,
-    filename: &str,
-) -> Result<(), Box<dyn Error>> {
-    let response = client.get(url).send().await?;
-    if !response.status().is_success() {
-        return Err(format!("HTTP request failed with status: {}", response.status()).into());
-    }
-    let stream = response.bytes_stream().map_err(std::io::Error::other);
-    let reader = StreamReader::new(stream);
-    let mut decoder = GzipDecoder::new(reader);
-    let mut output = tokio::fs::File::create(filename).await?;
-    tokio::io::copy(&mut decoder, &mut output).await?;
-    info!("Download successful");
+async fn download_osm() -> Result<(), Box<dyn Error>> {
+    let url = "https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf";
+    info!("Downloading OSM data {url}");
+    download_url(url, "/extern/data/planet-latest.osm.pbf", None, None).await?;
+    info!("Finished downloading OSM data");
     Ok(())
 }
 
